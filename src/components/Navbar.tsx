@@ -115,7 +115,7 @@ export function Navbar() {
               ) : (
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              Guru (DELIMa)
+              Mod Guru
             </button>
           </div>
 
@@ -194,7 +194,7 @@ export function Navbar() {
               }`}
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              Guru (DELIMa)
+              Mod Guru
             </button>
           </div>
 

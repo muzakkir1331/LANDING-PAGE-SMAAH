@@ -92,7 +92,7 @@ export function AdminPanel() {
     },
     {
       key: 'gallery',
-      label: 'Galeri & Akses Admin',
+      label: 'Galeri Foto',
       icon: <ImageIcon className="h-4 w-4" aria-hidden="true" />,
     },
   ];
@@ -138,7 +138,7 @@ export function AdminPanel() {
                 Pengurusan Kandungan Portal SMA Al-Hasanah
               </h1>
               <p className="mt-1 text-xs text-[#556142]">
-                Log masuk sebagai <strong>{user?.email}</strong> | Kemas kini terakhir:{' '}
+                Log masuk sebagai <strong>{user?.name}</strong> | Kemas kini terakhir:{' '}
                 {new Date(content.lastUpdated).toLocaleString('ms-MY')}
               </p>
             </div>
@@ -213,16 +213,12 @@ export function AdminPanel() {
           {!isCloudEnabled && (
             <div className="mt-4 rounded-xl border border-[#E5D7AE] bg-[#FCF8EC] px-4 py-3 text-xs text-[#5E450A]">
               <p className="font-bold text-[#4A3505]">
-                Cara Aktifkan Penyimpanan Awan Supabase (Real-Time untuk Semua Pengguna):
+                Cara Aktifkan Penyimpanan Awan Supabase (2 Langkah Sahaja):
               </p>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 marker:text-[#B88A1E]">
                 <li>
                   Jalankan skrip <code className="rounded bg-white px-1 font-mono">supabase/schema.sql</code> di
                   Supabase Dashboard (SQL Editor).
-                </li>
-                <li>
-                  Aktifkan penyedia <strong>Google</strong> di Supabase Authentication dan masukkan e-mel Admin
-                  DELIMa rasmi dalam jadual <code className="rounded bg-white px-1 font-mono">admin_users</code>.
                 </li>
                 <li>
                   Salin <code className="rounded bg-white px-1 font-mono">.env.example</code> kepada{' '}

@@ -70,7 +70,7 @@ export function Footer() {
               onClick={requestTeacherMode}
               className="min-h-[40px] rounded-xl border border-[#6C823E] bg-[#3D4A12] px-3.5 font-semibold text-white hover:bg-[#4F6018]"
             >
-              Mod Guru (ID DELIMa)
+              Mod Guru
             </button>
           </div>
           <p className="pt-2 text-[11px] text-[#9EA98F]">

@@ -1,4 +1,4 @@
-import { DEFAULT_ADMIN_DELIMA_EMAILS } from '../config/delima';
+import { TEACHER_ACCESS_PASSWORD } from '../config/delima';
 import { DEFAULT_CALENDAR_EVENTS } from '../data/calendar2026';
 import { DEFAULT_CAMPUS_BUILDINGS } from '../data/campusBuildings';
 import { DEFAULT_GALLERY_ITEMS } from '../data/gallery';
@@ -20,7 +20,7 @@ export function getDefaultContentState(): SiteContentState {
     buildings: DEFAULT_CAMPUS_BUILDINGS.map((item) => ({ ...item })),
     portals: DEFAULT_PORTALS.map((item) => ({ ...item })),
     gallery: DEFAULT_GALLERY_ITEMS.map((item) => ({ ...item })),
-    adminEmails: [...DEFAULT_ADMIN_DELIMA_EMAILS],
+    adminEmails: [],
     lastUpdated: '2026-01-01T00:00:00.000Z',
   };
 }
@@ -34,10 +34,7 @@ function mergeWithDefaults(parsed: Partial<SiteContentState>): SiteContentState 
     buildings: Array.isArray(parsed.buildings) ? parsed.buildings : fallback.buildings,
     portals: Array.isArray(parsed.portals) ? parsed.portals : fallback.portals,
     gallery: Array.isArray(parsed.gallery) ? parsed.gallery : fallback.gallery,
-    adminEmails:
-      Array.isArray(parsed.adminEmails) && parsed.adminEmails.length > 0
-        ? parsed.adminEmails
-        : fallback.adminEmails,
+    adminEmails: Array.isArray(parsed.adminEmails) ? parsed.adminEmails : fallback.adminEmails,
     lastUpdated: typeof parsed.lastUpdated === 'string' ? parsed.lastUpdated : fallback.lastUpdated,
   };
 }
@@ -111,22 +108,18 @@ export async function fetchCloudContent(): Promise<{
 
 export async function saveCloudContent(
   state: SiteContentState,
-  updatedBy?: string
+  updatedBy = 'Guru / Admin SMAAH'
 ): Promise<{ ok: boolean; error?: string }> {
   if (!isSupabaseConfigured || !supabase) {
     return { ok: true };
   }
 
   try {
-    const { error } = await supabase.from('site_content').upsert(
-      {
-        id: CLOUD_DOC_ID,
-        data: state,
-        updated_by: updatedBy || null,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: 'id' }
-    );
+    const { error } = await supabase.rpc('save_smaah_content', {
+      p_password: TEACHER_ACCESS_PASSWORD,
+      p_data: state,
+      p_updated_by: updatedBy,
+    });
 
     if (error) {
       return { ok: false, error: error.message };
@@ -137,39 +130,6 @@ export async function saveCloudContent(
       ok: false,
       error: err instanceof Error ? err.message : 'Gagal menyimpan ke Supabase.',
     };
-  }
-}
-
-export async function syncAdminEmailsToCloud(
-  emails: string[]
-): Promise<{ ok: boolean; error?: string }> {
-  if (!isSupabaseConfigured || !supabase) return { ok: true };
-  try {
-    const normalized = Array.from(new Set(emails.map((e) => e.trim().toLowerCase()).filter(Boolean)));
-    if (normalized.length === 0) return { ok: true };
-
-    const rows = normalized.map((email) => ({ email, role: 'admin' }));
-    const { error } = await supabase.from('admin_users').upsert(rows, { onConflict: 'email' });
-    if (error) return { ok: false, error: error.message };
-    return { ok: true };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Gagal segerak senarai admin.' };
-  }
-}
-
-export async function checkIsCloudAdmin(email: string): Promise<boolean | null> {
-  if (!isSupabaseConfigured || !supabase) return null;
-  try {
-    const { data, error } = await supabase
-      .from('admin_users')
-      .select('email')
-      .ilike('email', email.trim())
-      .maybeSingle();
-
-    if (error) return null;
-    return Boolean(data?.email);
-  } catch {
-    return null;
   }
 }
 

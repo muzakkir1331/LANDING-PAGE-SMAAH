@@ -1,11 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isSupabaseConfigured } from '../lib/supabase';
 import {
   fetchCloudContent,
   localContentStorage,
   saveCloudContent,
   subscribeToCloudContent,
-  syncAdminEmailsToCloud,
   validateImportedContent,
   type SyncStatus,
 } from '../services/contentStorage';
@@ -30,7 +29,6 @@ interface ContentContextValue {
   setBuildings: (items: CampusBuilding[]) => void;
   setPortals: (items: PortalLink[]) => void;
   setGallery: (items: GalleryItem[]) => void;
-  setAdminEmails: (emails: string[]) => void;
   syncNow: () => Promise<{ ok: boolean; message: string }>;
   exportContentJson: () => void;
   importContentJson: (file: File) => Promise<{ ok: boolean; message: string }>;
@@ -46,7 +44,6 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
   );
   const [syncError, setSyncError] = useState<string | null>(null);
 
-  // Muat turun data terkini daripada Supabase semasa aplikasi dibuka + langgan Realtime
   useEffect(() => {
     if (!isSupabaseConfigured) return;
 
@@ -83,23 +80,18 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
   const persistState = useCallback(async (nextState: SiteContentState) => {
     localContentStorage.save(nextState);
 
-    if (!isSupabaseConfigured || !supabase) {
+    if (!isSupabaseConfigured) {
       setSyncStatus('local');
       return;
     }
 
     setSyncStatus('saving');
     setSyncError(null);
-    const { data: sessionData } = await supabase.auth.getSession();
-    const email = sessionData.session?.user?.email;
-    const res = await saveCloudContent(nextState, email);
+    const res = await saveCloudContent(nextState, 'Admin SMAAH');
 
     if (!res.ok) {
       setSyncStatus('error');
-      setSyncError(
-        res.error ||
-          'Gagal menyimpan ke Supabase. Pastikan anda log masuk dengan akaun DELIMa Admin yang sah.'
-      );
+      setSyncError(res.error || 'Gagal menyimpan ke Supabase.');
     } else {
       setSyncStatus('synced');
       setSyncError(null);
@@ -144,15 +136,8 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     updateWithTimestamp((prev) => ({ ...prev, gallery }));
   };
 
-  const setAdminEmails = (adminEmails: string[]) => {
-    updateWithTimestamp((prev) => ({ ...prev, adminEmails }));
-    if (isSupabaseConfigured) {
-      void syncAdminEmailsToCloud(adminEmails);
-    }
-  };
-
   const syncNow = async (): Promise<{ ok: boolean; message: string }> => {
-    if (!isSupabaseConfigured || !supabase) {
+    if (!isSupabaseConfigured) {
       return {
         ok: false,
         message: 'Supabase belum dikonfigurasi. Tetapkan VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY dalam .env.',
@@ -160,8 +145,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     }
 
     setSyncStatus('saving');
-    const { data: sessionData } = await supabase.auth.getSession();
-    const res = await saveCloudContent(content, sessionData.session?.user?.email);
+    const res = await saveCloudContent(content, 'Admin SMAAH');
     if (!res.ok) {
       setSyncStatus('error');
       setSyncError(res.error || 'Ralat segerak Supabase.');
@@ -222,7 +206,6 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         setBuildings,
         setPortals,
         setGallery,
-        setAdminEmails,
         syncNow,
         exportContentJson,
         importContentJson,
