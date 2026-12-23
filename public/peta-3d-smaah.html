@@ -1,0 +1,3991 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta 3D Interaktif Sekolah Menengah Agama Al-Hasanah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE9;
+      --border: #DDD6CC;
+      --border-strong: #C6BDB0;
+      --text: #1A2228;
+      --text-secondary: #4A5560;
+      --accent: #A83834;
+      --accent-hover: #8C2B27;
+      --accent-soft: #FBECEB;
+      --emerald: #1E6B52;
+      --emerald-soft: #E8F5EF;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --blue: #1D4ED8;
+      --blue-soft: #DBEAFE;
+      --shadow-sm: 0 2px 8px rgba(26, 34, 40, 0.08);
+      --shadow-md: 0 8px 24px rgba(26, 34, 40, 0.14);
+      --focus-ring: 0 0 0 3px rgba(168, 56, 52, 0.35);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --sidebar-w: 340px;
+      --topbar-h: 58px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #12171C;
+      --surface: #1A2128;
+      --surface-alt: #232C35;
+      --border: #2F3A46;
+      --border-strong: #465463;
+      --text: #F2F5F8;
+      --text-secondary: #A9B5C2;
+      --accent: #E06661;
+      --accent-hover: #EF7E79;
+      --accent-soft: rgba(224, 102, 97, 0.18);
+      --emerald: #44B58D;
+      --emerald-soft: rgba(68, 181, 141, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.18);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+      --focus-ring: 0 0 0 3px rgba(224, 102, 97, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a[href], select, summary, label[for], [role="button"], [role="tab"] {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    button:disabled, select:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 12px;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tool-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .tool-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .tool-btn[aria-pressed="true"],
+    .tool-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .tool-btn[aria-pressed="true"]:hover,
+    .tool-btn.active:hover {
+      background: var(--accent-hover);
+    }
+
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(128, 128, 128, 0.08);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-panel {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-panel[hidden] {
+      display: none;
+    }
+
+    .search-box {
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 36px 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 4px;
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .zone-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .zone-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .zone-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .zone-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .location-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .location-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .location-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-alt);
+    }
+
+    .location-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .loc-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 2px;
+    }
+
+    .loc-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .zone-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .empty-state {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .route-panel-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .select-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--border);
+    }
+
+    .route-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .route-summary-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .route-summary-card[hidden] {
+      display: none;
+    }
+
+    .route-stats-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .route-dist {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .route-time {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald);
+    }
+
+    .route-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .route-note {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .viewport-wrap {
+      flex: 1;
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      background: #C7DCEF;
+      overflow: hidden;
+    }
+
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      touch-action: none;
+    }
+
+    #canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .map-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1A2228;
+      border: 1px solid rgba(26, 34, 40, 0.24);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      transition: background-color 0.12s ease, opacity 0.12s ease;
+      line-height: 1.25;
+    }
+
+    [data-theme="dark"] .map-label {
+      background: rgba(26, 33, 40, 0.94);
+      color: #F2F5F8;
+      border-color: rgba(242, 245, 248, 0.24);
+    }
+
+    .map-label.partition-label {
+      font-size: 9.5px;
+      padding: 2px 5px;
+      background: rgba(254, 249, 231, 0.94);
+      border-color: rgba(180, 83, 9, 0.4);
+    }
+
+    [data-theme="dark"] .map-label.partition-label {
+      background: rgba(35, 44, 53, 0.94);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .map-label:hover,
+    .map-label.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      z-index: 10;
+    }
+
+    .map-label.dimmed {
+      opacity: 0.2;
+    }
+
+    .camera-strip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 68px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .cam-btn {
+      pointer-events: auto;
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cam-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .cam-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .compass-widget {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+      padding: 0;
+    }
+
+    .compass-widget:hover {
+      border-color: var(--accent);
+    }
+
+    .compass-dial {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compass-n {
+      position: absolute;
+      top: -1px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .compass-needle {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 13px solid var(--accent);
+      margin-top: 7px;
+    }
+
+    .info-card {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 320px;
+      max-width: calc(100% - 28px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      z-index: 18;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-card[hidden] {
+      display: none;
+    }
+
+    .info-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .info-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .info-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .close-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-icon-btn:hover {
+      background: var(--border);
+    }
+
+    .info-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .info-spec-pill {
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .info-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .info-rooms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .room-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tour-bar {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      width: 360px;
+      max-width: calc(100% - 28px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      z-index: 17;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tour-bar[hidden] {
+      display: none;
+    }
+
+    .tour-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tour-step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tour-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .tour-caption {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .tour-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tour-controls button {
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tour-controls button.tour-play-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      flex: 1;
+    }
+
+    .hover-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      background: var(--text);
+      color: var(--surface);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transform: translate(12px, -50%);
+      white-space: nowrap;
+    }
+
+    .hover-tooltip[hidden] {
+      display: none;
+    }
+
+    .state-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .state-overlay[hidden] {
+      display: none;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 30, 0.55);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-dialog h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .help-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .help-list strong {
+      color: var(--text);
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--topbar-h) 0 0 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 22;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .tool-btn .btn-label {
+        display: none;
+      }
+
+      .tool-btn {
+        min-width: 44px;
+        height: 44px;
+        padding: 0;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: var(--topbar-h);
+        bottom: 0;
+        left: 0;
+        width: min(320px, 88vw);
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-md);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .camera-strip {
+        top: 10px;
+        left: 10px;
+        right: 64px;
+      }
+
+      .cam-btn {
+        font-size: 11px;
+        padding: 5px 8px;
+        min-height: 36px;
+      }
+
+      .info-card, .tour-bar {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <button id="btn-mobile-menu" class="mobile-menu-btn" type="button" aria-label="Buka panel carian dan laluan" aria-expanded="false" aria-controls="sidebar-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">AH</div>
+        <div class="brand-title-wrap">
+          <h1 class="brand-title">Peta 3D SMA Al-Hasanah</h1>
+          <p class="brand-subtitle">Pelan Seni Bina, Partition Bilik &amp; Rupa Bumi Interaktif</p>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Kawalan paparan peta">
+        <button id="btn-tour-toggle" class="tool-btn" type="button" aria-pressed="false" aria-label="Mula atau hentikan lawatan berpandu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span class="btn-label">Lawatan</span>
+        </button>
+        <button id="btn-labels-toggle" class="tool-btn" type="button" aria-pressed="true" aria-label="Tunjuk atau sembunyikan label bangunan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span class="btn-label">Label</span>
+        </button>
+        <button id="btn-lighting-toggle" class="tool-btn" type="button" aria-pressed="false" aria-label="Tukar pencahayaan antara siang dan senja">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+          </svg>
+          <span id="lighting-label" class="btn-label">Siang</span>
+        </button>
+        <button id="btn-theme-toggle" class="tool-btn" type="button" aria-pressed="false" aria-label="Tukar tema antara cerah dan gelap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label" class="btn-label">Gelap</span>
+        </button>
+        <button id="btn-help" class="tool-btn" type="button" aria-label="Panduan kawalan peta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span class="btn-label">Bantuan</span>
+        </button>
+      </nav>
+    </header>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <main class="workspace">
+      <aside id="sidebar-drawer" class="sidebar" aria-label="Direktori bangunan dan penunjuk laluan">
+        <div class="sidebar-tabs" role="tablist" aria-label="Bahagian panel sisi">
+          <button id="tab-directory" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="panel-directory">
+            Direktori Lokasi
+          </button>
+          <button id="tab-wayfinding" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-wayfinding">
+            Penunjuk Laluan
+          </button>
+        </div>
+
+        <section id="panel-directory" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-directory">
+          <div class="search-box">
+            <label for="search-input" class="field-label">Cari bilik, kelas, atau kemudahan</label>
+            <div class="search-input-wrap">
+              <input id="search-input" class="search-input" type="search" placeholder="Contoh: 4 Bukhari, Koperasi, Surau..." autocomplete="off">
+              <button id="btn-clear-search" class="search-clear-btn" type="button" aria-label="Kosongkan carian">&times;</button>
+            </div>
+          </div>
+
+          <div class="zone-filters" role="group" aria-label="Penapis kategori zon">
+            <button class="zone-chip" type="button" data-zone="semua" aria-pressed="true">Semua</button>
+            <button class="zone-chip" type="button" data-zone="akademik" aria-pressed="false">Akademik</button>
+            <button class="zone-chip" type="button" data-zone="pentadbiran" aria-pressed="false">Pentadbiran</button>
+            <button class="zone-chip" type="button" data-zone="asrama" aria-pressed="false">Asrama</button>
+            <button class="zone-chip" type="button" data-zone="kemudahan" aria-pressed="false">Kemudahan</button>
+            <button class="zone-chip" type="button" data-zone="ibadat" aria-pressed="false">Ibadat</button>
+          </div>
+
+          <div id="location-list" class="location-list" aria-live="polite"></div>
+        </section>
+
+        <section id="panel-wayfinding" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-wayfinding" hidden>
+          <div class="route-panel-body">
+            <div>
+              <label for="route-start" class="field-label">Lokasi Mula</label>
+              <select id="route-start" class="select-input"></select>
+            </div>
+            <div>
+              <label for="route-end" class="field-label">Destinasi Dituju</label>
+              <select id="route-end" class="select-input"></select>
+            </div>
+            <div class="route-actions">
+              <button id="btn-find-route" class="btn-primary" type="button">Tunjuk Laluan 3D</button>
+              <button id="btn-clear-route" class="btn-secondary" type="button">Padam</button>
+            </div>
+
+            <div id="route-summary" class="route-summary-card" hidden>
+              <div class="route-stats-row">
+                <span id="route-distance" class="route-dist">0 m</span>
+                <span id="route-duration" class="route-time">0 minit berjalan</span>
+              </div>
+              <ol id="route-steps" class="route-steps"></ol>
+              <p class="route-note">Jarak dan masa adalah anggaran berdasarkan skala pelan dron serta kecerunan laluan.</p>
+            </div>
+
+            <div id="route-empty-hint" class="empty-state">
+              <p>Pilih destinasi (termasuk mana-mana kelas atau bilik individu) untuk melihat laluan pejalan kaki terpendek dari Pondok Keselamatan.</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <section class="viewport-wrap" aria-label="Paparan peta 3D interaktif">
+        <div id="canvas-container"></div>
+        <div id="labels-layer" class="labels-layer"></div>
+
+        <div class="camera-strip" role="group" aria-label="Sudut pandangan kamera pratetap">
+          <button class="cam-btn active" type="button" data-preset="overview">Keseluruhan</button>
+          <button class="cam-btn" type="button" data-preset="entrance">Pintu Masuk</button>
+          <button class="cam-btn" type="button" data-preset="surau">Surau Al-Qudwah</button>
+          <button class="cam-btn" type="button" data-preset="akademik">Zon Akademik</button>
+          <button class="cam-btn" type="button" data-preset="asrama">Zon Asrama</button>
+          <button class="cam-btn" type="button" data-preset="padang">Padang</button>
+          <button class="cam-btn" type="button" data-preset="top">Atas (Pelan)</button>
+        </div>
+
+        <button id="btn-compass-reset" class="compass-widget" type="button" aria-label="Hadapkan kamera ke Utara dan tetapkan semula pandangan">
+          <div id="compass-dial" class="compass-dial">
+            <span class="compass-n">U</span>
+            <div class="compass-needle" aria-hidden="true"></div>
+          </div>
+        </button>
+
+        <div id="hover-tooltip" class="hover-tooltip" hidden></div>
+
+        <article id="info-card" class="info-card" aria-live="polite" hidden>
+          <div class="info-header">
+            <div>
+              <span id="info-zone-badge" class="info-badge">Zon</span>
+              <h2 id="info-title" class="info-title">Nama Bilik</h2>
+            </div>
+            <button id="btn-close-info" class="close-icon-btn" type="button" aria-label="Tutup maklumat bangunan">&times;</button>
+          </div>
+          <div class="info-specs">
+            <span id="info-floors" class="info-spec-pill">1 Tingkat</span>
+            <span id="info-dist-gate" class="info-spec-pill">Anggaran 0 m dari Pintu Masuk</span>
+          </div>
+          <p id="info-desc" class="info-desc"></p>
+          <div id="info-rooms" class="info-rooms"></div>
+          <button id="btn-route-here" class="btn-primary" type="button">Tunjuk Laluan Dari Pondok Keselamatan</button>
+        </article>
+
+        <aside id="tour-bar" class="tour-bar" aria-label="Kawalan lawatan berpandu" hidden>
+          <div class="tour-top">
+            <span id="tour-step-label" class="tour-step-label">Perhentian 1 / 8</span>
+            <button id="btn-close-tour" class="close-icon-btn" type="button" aria-label="Tutup lawatan berpandu">&times;</button>
+          </div>
+          <h3 id="tour-title" class="tour-title">Pondok Keselamatan</h3>
+          <p id="tour-caption" class="tour-caption"></p>
+          <div class="tour-controls">
+            <button id="btn-tour-prev" type="button" aria-label="Perhentian sebelumnya">Sebelum</button>
+            <button id="btn-tour-play" class="tour-play-btn" type="button">Jeda</button>
+            <button id="btn-tour-next" type="button" aria-label="Perhentian seterusnya">Seterusnya</button>
+          </div>
+        </aside>
+
+        <div id="loading-overlay" class="state-overlay" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <p style="margin:0; font-weight:700; font-size:15px;">Membina model 3D SMA Al-Hasanah...</p>
+          <p style="margin:0; font-size:13px; color:var(--text-secondary);">Menyusun partition bilik, cerun rupa bumi, padang, dan rangkaian laluan.</p>
+        </div>
+
+        <div id="error-overlay" class="state-overlay" role="alert" hidden>
+          <p style="margin:0; font-weight:800; font-size:16px; color:var(--accent);">Paparan 3D Tidak Dapat Dimuatkan</p>
+          <p id="error-message" style="margin:0; max-width:360px; font-size:13px; color:var(--text-secondary);">
+            Pelayar anda tidak menyokong WebGL atau pustaka 3D gagal dimuatkan. Sila muat semula halaman ini.
+          </p>
+          <button id="btn-retry-load" class="btn-primary" type="button">Cuba Semula</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="help-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="info-header">
+        <h2 id="help-modal-title">Panduan Kawalan Peta 3D</h2>
+        <button id="btn-close-help" class="close-icon-btn" type="button" aria-label="Tutup panduan">&times;</button>
+      </div>
+      <ul class="help-list">
+        <li><strong>Pusing pandangan:</strong> Seret tetikus kiri atau satu jari pada skrin sentuh.</li>
+        <li><strong>Gerak peta (Pan):</strong> Seret tetikus kanan, tekan Shift sambil seret, atau guna dua jari.</li>
+        <li><strong>Zum masuk / keluar:</strong> Pusing roda tetikus atau cubit dua jari.</li>
+        <li><strong>Partition bilik &amp; kelas:</strong> Klik mana-mana petak bilik individu (contohnya 4 Bukhari, Koperasi, atau Makmal Sains) untuk sorotan terus dan laluan arah.</li>
+        <li><strong>Penunjuk laluan:</strong> Pilih lokasi mula dan destinasi di tab Penunjuk Laluan untuk animasi arah 3D.</li>
+        <li><strong>Papan kekunci:</strong> Guna kekunci anak panah untuk memusing kamera dan tekan <strong>Esc</strong> untuk menutup tetingkap.</li>
+      </ul>
+      <button id="btn-ok-help" class="btn-primary" type="button">Faham</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Topographical Elevation Model:
+      // 10-degree downward slope from Pondok Keselamatan northwards + lower Padang terrace
+      var SLOPE_10_DEG = Math.tan(10 * Math.PI / 180);
+
+      function smoothstep(edge0, edge1, x) {
+        var t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function getTerrainY(x, z) {
+        var y;
+        if (z >= 82) {
+          y = 14.0 + (z - 82) * 0.03;
+        } else if (z >= 24) {
+          y = 14.0 - (82 - z) * SLOPE_10_DEG;
+        } else if (z >= -52) {
+          var yAt24 = 14.0 - (82 - 24) * SLOPE_10_DEG;
+          y = yAt24 - (24 - z) * 0.058;
+        } else if (z >= -58) {
+          var yTop = 14.0 - (82 - 24) * SLOPE_10_DEG - (24 - (-52)) * 0.058;
+          var yPadang = -4.6;
+          var t = smoothstep(-52, -58, z);
+          y = yTop + (yPadang - yTop) * t;
+        } else {
+          y = -4.6;
+        }
+        return y;
+      }
+
+      var ZONE_META = {
+        akademik: { label: 'Akademik', color: '#A83834' },
+        pentadbiran: { label: 'Pentadbiran & Sokongan', color: '#1D4ED8' },
+        asrama: { label: 'Asrama', color: '#8C4A32' },
+        kemudahan: { label: 'Kemudahan & Sukan', color: '#1E6B52' },
+        ibadat: { label: 'Ibadat', color: '#B45309' },
+        latar: { label: 'Bangunan Lama', color: '#64748B' }
+      };
+
+      // Every single room/class partition & standalone building positioned strictly per PETA SMA AL-HASANAH BERLABEL.png
+      var LOCATIONS = [
+        // --- Pintu Masuk & Ibadat ---
+        {
+          id: 'pondok-keselamatan',
+          name: 'Pondok Keselamatan',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat (Aras Tertinggi)',
+          x: 24, z: 81, labelY: 6.4,
+          camOffset: [20, 15, 22],
+          desc: 'Pintu masuk utama Sekolah Menengah Agama Al-Hasanah di aras tertinggi sebelum jalan utama menurun 10 darjah ke kawasan sekolah.',
+          rooms: ['Pondok Pengawal', 'Palang Keselamatan', 'Pintu Masuk Utama'],
+          nodeId: 'gate',
+          isPartition: false
+        },
+        {
+          id: 'surau-al-qudwah',
+          name: 'Surau Al-Qudwah',
+          zone: 'ibadat',
+          floors: '1 Tingkat',
+          x: 25, z: 68, labelY: 9.2,
+          camOffset: [24, 16, 20],
+          desc: 'Surau sekolah berbumbung limas merah terakota dengan dua menara penjuru hadapan, ruang mihrab oktagon, tangga konkrit, dan laluan bata ke ASPURI.',
+          rooms: ['Dewan Solat Utama', 'Ruang Mihrab', 'Tempat Wuduk'],
+          nodeId: 'surau_jct',
+          isPartition: false
+        },
+        // --- Pejabat ---
+        {
+          id: 'pejabat',
+          name: 'Pejabat',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat',
+          x: 27, z: 40, labelY: 7.0,
+          camOffset: [26, 18, 18],
+          desc: 'Bangunan pentadbiran utama 1 tingkat berbumbung merah di sepanjang laluan cerun timur, dilengkapi laluan berbumbung, petak parkir bergaris kuning, dan wakaf taman.',
+          rooms: ['Pejabat Pentadbiran', 'Laluan Berbumbung', 'Wakaf Taman', 'Parkir Pelawat & Guru'],
+          nodeId: 'pejabat_road',
+          isPartition: false
+        },
+        // --- Blok Pentadbiran Utara (4 Partitions: Utara ke Selatan) ---
+        {
+          id: 'koperasi',
+          name: 'Koperasi',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat (Petak Utara)',
+          x: 27, z: 8.5, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Partition paling utara dalam blok pentadbiran dan sokongan, berhadapan jalan timur dan selatan Dewan Terbuka.',
+          rooms: ['Koperasi Sekolah'],
+          nodeId: 'pss_road',
+          isPartition: true
+        },
+        {
+          id: 'bilik-kaunseling',
+          name: 'Bilik Kaunseling',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat (Petak ke-2)',
+          x: 27, z: 13.5, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Partition di antara Koperasi dan Pusat Sumber dalam blok pentadbiran dan sokongan.',
+          rooms: ['Unit Bimbingan & Kaunseling'],
+          nodeId: 'pss_road',
+          isPartition: true
+        },
+        {
+          id: 'pusat-sumber',
+          name: 'Pusat Sumber',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat (Petak ke-3)',
+          x: 27, z: 18.5, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Perpustakaan dan Pusat Sumber Sekolah, terletak di antara Bilik Kaunseling dan Bilik Mesyuarat.',
+          rooms: ['Pusat Sumber Sekolah (PSS)'],
+          nodeId: 'pss_road',
+          isPartition: true
+        },
+        {
+          id: 'bilik-mesyuarat',
+          name: 'Bilik Mesyuarat',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat (Petak Selatan)',
+          x: 27, z: 23.5, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Partition paling selatan dalam blok sokongan, berhampiran bahagian utara Pejabat.',
+          rooms: ['Bilik Mesyuarat Utama'],
+          nodeId: 'pejabat_north',
+          isPartition: true
+        },
+        // --- Asrama ---
+        {
+          id: 'aspuri',
+          name: 'ASPURI',
+          zone: 'asrama',
+          floors: '1 Tingkat',
+          x: -2, z: 65, labelY: 7.4,
+          camOffset: [-24, 22, 24],
+          desc: 'Kompleks Asrama Puteri 1 tingkat berbentuk segi empat dengan halaman tengah terbuka dan laluan bata ke Surau Al-Qudwah.',
+          rooms: ['Dormitori Puteri', 'Halaman Tengah ASPURI'],
+          nodeId: 'aspuri_entry',
+          isPartition: false
+        },
+        {
+          id: 'aspura',
+          name: 'ASPURA',
+          zone: 'asrama',
+          floors: '1 Tingkat',
+          x: 5, z: 34, labelY: 7.4,
+          camOffset: [-24, 22, 20],
+          desc: 'Kompleks Asrama Putera 1 tingkat berbentuk segi empat dengan halaman tengah terbuka berhampiran Dewan Makan dan Pejabat.',
+          rooms: ['Dormitori Putera', 'Halaman Tengah ASPURA'],
+          nodeId: 'aspura_entry',
+          isPartition: false
+        },
+        // --- Dewan Makan & Kantin ---
+        {
+          id: 'dewan-makan',
+          name: 'Dewan Makan',
+          zone: 'kemudahan',
+          floors: '1 Tingkat',
+          x: 9, z: 15, labelY: 7.4,
+          camOffset: [-18, 18, 20],
+          desc: 'Dewan makan asrama 1 tingkat berbumbung limas genting coklat kemerahan di antara Kantin, ASPURA, dan blok Pusat Sumber.',
+          rooms: ['Ruang Makan Pelajar', 'Dapur & Penyajian'],
+          nodeId: 'dm_jct',
+          isPartition: false
+        },
+        {
+          id: 'kantin',
+          name: 'Kantin',
+          zone: 'kemudahan',
+          floors: '1 Tingkat',
+          x: -9, z: 13, labelY: 6.8,
+          camOffset: [-22, 18, 18],
+          desc: 'Kantin sekolah 1 tingkat berbumbung merah di sebelah barat Dewan Makan.',
+          rooms: ['Ruang Makan Kantin', 'Kaunter Jualan'],
+          nodeId: 'kantin_jct',
+          isPartition: false
+        },
+        // --- Blok 2 Tingkat (Aras Bawah: Dewan Terbuka; Aras 1: Makmal Sains & Makmal RBT) ---
+        {
+          id: 'dewan-terbuka',
+          name: 'Dewan Terbuka',
+          zone: 'kemudahan',
+          floors: 'Aras Bawah (Blok 2 Tingkat)',
+          x: 29, z: -2.0, labelY: 3.4,
+          camOffset: [24, 14, 18],
+          desc: 'Aras bawah bertiang terbuka pada satu-satunya bangunan 2 tingkat di sekolah, digunakan untuk perhimpunan dan aktiviti sekolah.',
+          rooms: ['Dewan Terbuka (Aras Bawah)', 'Pentas Perhimpunan'],
+          nodeId: 'dewan_jct',
+          isPartition: true
+        },
+        {
+          id: 'makmal-sains',
+          name: 'Makmal Sains',
+          zone: 'akademik',
+          floors: 'Aras 1 (Blok 2 Tingkat)',
+          x: 29, z: -11.4, labelY: 11.4,
+          camOffset: [22, 18, 16],
+          desc: 'Partition utara di Aras 1 bangunan 2 tingkat (di atas Dewan Terbuka) khusus untuk amali mata pelajaran Sains.',
+          rooms: ['Makmal Sains (Aras 1)'],
+          nodeId: 'dewan_jct',
+          isPartition: true
+        },
+        {
+          id: 'makmal-rbt',
+          name: 'Makmal RBT',
+          zone: 'akademik',
+          floors: 'Aras 1 (Blok 2 Tingkat)',
+          x: 29, z: -2.6, labelY: 11.4,
+          camOffset: [22, 18, 16],
+          desc: 'Partition selatan di Aras 1 bangunan 2 tingkat (di atas Dewan Terbuka) untuk bengkel Reka Bentuk dan Teknologi.',
+          rooms: ['Makmal RBT (Aras 1)'],
+          nodeId: 'dewan_jct',
+          isPartition: true
+        },
+        // --- Bilik Guru & Gelanggang ---
+        {
+          id: 'bilik-guru',
+          name: 'Bilik Guru',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat',
+          x: 15, z: -11, labelY: 6.8,
+          camOffset: [16, 16, 18],
+          desc: 'Blok 1 tingkat berbumbung merah di antara Gelanggang serbaguna dan blok Dewan Terbuka.',
+          rooms: ['Bilik Guru'],
+          nodeId: 'center_jct',
+          isPartition: false
+        },
+        {
+          id: 'gelanggang',
+          name: 'Gelanggang',
+          zone: 'kemudahan',
+          floors: 'Kawasan Terbuka',
+          x: 4, z: -14, labelY: 2.6,
+          camOffset: [-18, 22, 20],
+          desc: 'Gelanggang sukan serbaguna berlantai biru dan hijau dengan garisan putih di bahagian tengah kampus.',
+          rooms: ['Gelanggang Serbaguna'],
+          nodeId: 'court_road',
+          isPartition: false
+        },
+        // --- Blok Akademik Timur Dalam (5 Partitions: Utara ke Selatan) ---
+        {
+          id: 'tandas-2',
+          name: 'Tandas 2',
+          zone: 'kemudahan',
+          floors: '1 Tingkat (Petak Utara)',
+          x: 22, z: -44.0, labelY: 6.8,
+          camOffset: [16, 13, 14],
+          desc: 'Partition paling utara pada blok akademik timur dalam.',
+          rooms: ['Tandas 2'],
+          nodeId: 'north_road_mid',
+          isPartition: true
+        },
+        {
+          id: '1-bukhari',
+          name: '1 Bukhari',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak ke-2)',
+          x: 22, z: -39.0, labelY: 6.8,
+          camOffset: [16, 13, 14],
+          desc: 'Bilik darjah Tingkatan 1 Bukhari, terletak di selatan Tandas 2 dan utara 4 Bukhari.',
+          rooms: ['Kelas 1 Bukhari'],
+          nodeId: 'north_road_mid',
+          isPartition: true
+        },
+        {
+          id: '4-bukhari',
+          name: '4 Bukhari',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak ke-3)',
+          x: 22, z: -34.0, labelY: 6.8,
+          camOffset: [16, 13, 14],
+          desc: 'Bilik darjah Tingkatan 4 Bukhari di bahagian tengah blok akademik timur dalam.',
+          rooms: ['Kelas 4 Bukhari'],
+          nodeId: 'east_acad_mid',
+          isPartition: true
+        },
+        {
+          id: '4-muslim',
+          name: '4 Muslim',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak ke-4)',
+          x: 22, z: -29.0, labelY: 6.8,
+          camOffset: [16, 13, 14],
+          desc: 'Bilik darjah Tingkatan 4 Muslim, terletak di antara 4 Bukhari dan Makmal Komputer.',
+          rooms: ['Kelas 4 Muslim'],
+          nodeId: 'east_acad_mid',
+          isPartition: true
+        },
+        {
+          id: 'makmal-komputer',
+          name: 'Makmal Komputer',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak Selatan)',
+          x: 22, z: -24.0, labelY: 6.8,
+          camOffset: [16, 13, 14],
+          desc: 'Partition paling selatan pada blok akademik timur dalam, berhampiran Bilik Guru dan Dewan Terbuka.',
+          rooms: ['Makmal Komputer'],
+          nodeId: 'east_acad_mid',
+          isPartition: true
+        },
+        // --- Blok Akademik Timur Luar (4 Partitions: Utara ke Selatan) ---
+        {
+          id: '3-bukhari',
+          name: '3 Bukhari',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak Utara)',
+          x: 33, z: -42.25, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Bilik darjah Tingkatan 3 Bukhari di hujung utara blok akademik timur luar.',
+          rooms: ['Kelas 3 Bukhari'],
+          nodeId: 'east_acad_mid',
+          isPartition: true
+        },
+        {
+          id: '3-muslim',
+          name: '3 Muslim',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak ke-2)',
+          x: 33, z: -36.75, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Bilik darjah Tingkatan 3 Muslim, bersebelahan 3 Bukhari dan 5 Muslim.',
+          rooms: ['Kelas 3 Muslim'],
+          nodeId: 'east_acad_mid',
+          isPartition: true
+        },
+        {
+          id: '5-muslim',
+          name: '5 Muslim',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak ke-3)',
+          x: 33, z: -31.25, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Bilik darjah Tingkatan 5 Muslim pada blok akademik timur luar.',
+          rooms: ['Kelas 5 Muslim'],
+          nodeId: 'east_acad_mid',
+          isPartition: true
+        },
+        {
+          id: '5-bukhari',
+          name: '5 Bukhari',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak Selatan)',
+          x: 33, z: -25.75, labelY: 6.8,
+          camOffset: [18, 13, 14],
+          desc: 'Bilik darjah Tingkatan 5 Bukhari di hujung selatan blok akademik timur luar.',
+          rooms: ['Kelas 5 Bukhari'],
+          nodeId: 'east_acad_mid',
+          isPartition: true
+        },
+        // --- Tandas Tengah ---
+        {
+          id: 'tandas-tengah',
+          name: 'Tandas',
+          zone: 'kemudahan',
+          floors: '1 Tingkat',
+          x: 13, z: -34, labelY: 5.8,
+          camOffset: [12, 13, 14],
+          desc: 'Bangunan tandas 1 tingkat di sebelah barat blok akademik timur.',
+          rooms: ['Tandas Pelajar'],
+          nodeId: 'north_road_mid',
+          isPartition: false
+        },
+        // --- Blok Akademik Barat (4 Partitions Utara ke Selatan + 2 Partitions Sayap Barat) ---
+        {
+          id: 'bilik-spbt',
+          name: 'Bilik SPBT',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak Utara)',
+          x: -14, z: -44.25, labelY: 6.8,
+          camOffset: [-18, 13, 14],
+          desc: 'Bilik Skim Pinjaman Buku Teks (SPBT) di hujung utara blok akademik barat berhampiran jalan ke Padang.',
+          rooms: ['Bilik Operasi SPBT Sekolah (BOSS)'],
+          nodeId: 'west_acad_jct',
+          isPartition: true
+        },
+        {
+          id: '1-muslim',
+          name: '1 Muslim',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak ke-2)',
+          x: -14, z: -38.75, labelY: 6.8,
+          camOffset: [-18, 13, 14],
+          desc: 'Bilik darjah Tingkatan 1 Muslim di antara Bilik SPBT dan 2 Muslim.',
+          rooms: ['Kelas 1 Muslim'],
+          nodeId: 'west_acad_jct',
+          isPartition: true
+        },
+        {
+          id: '2-muslim',
+          name: '2 Muslim',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak ke-3)',
+          x: -14, z: -33.25, labelY: 6.8,
+          camOffset: [-18, 13, 14],
+          desc: 'Bilik darjah Tingkatan 2 Muslim pada blok akademik barat.',
+          rooms: ['Kelas 2 Muslim'],
+          nodeId: 'west_acad_jct',
+          isPartition: true
+        },
+        {
+          id: '2-bukhari',
+          name: '2 Bukhari',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak Selatan)',
+          x: -14, z: -27.75, labelY: 6.8,
+          camOffset: [-18, 13, 14],
+          desc: 'Bilik darjah Tingkatan 2 Bukhari di hujung selatan blok akademik barat bersebelahan sayap Stor Sukan dan Bilik Disiplin.',
+          rooms: ['Kelas 2 Bukhari'],
+          nodeId: 'west_acad_jct',
+          isPartition: true
+        },
+        {
+          id: 'stor-sukan',
+          name: 'Stor Sukan',
+          zone: 'kemudahan',
+          floors: '1 Tingkat (Sayap Barat Utara)',
+          x: -22.5, z: -30.4, labelY: 6.5,
+          camOffset: [-18, 13, 14],
+          desc: 'Partition utara pada sayap barat blok akademik untuk penyimpanan peralatan sukan sekolah.',
+          rooms: ['Stor Sukan'],
+          nodeId: 'west_acad_jct',
+          isPartition: true
+        },
+        {
+          id: 'bilik-disiplin',
+          name: 'Bilik Disiplin',
+          zone: 'pentadbiran',
+          floors: '1 Tingkat (Sayap Barat Selatan)',
+          x: -22.5, z: -26.4, labelY: 6.5,
+          camOffset: [-18, 13, 14],
+          desc: 'Partition selatan pada sayap barat blok akademik, bersebelahan Stor Sukan dan 2 Bukhari.',
+          rooms: ['Bilik Disiplin'],
+          nodeId: 'west_acad_jct',
+          isPartition: true
+        },
+        // --- Blok Makmal KKQ & Bilik Pingpong (2 Partitions: Utara ke Selatan) ---
+        {
+          id: 'makmal-kkq',
+          name: 'Makmal KKQ',
+          zone: 'akademik',
+          floors: '1 Tingkat (Petak Utara)',
+          x: -14, z: -16.2, labelY: 6.8,
+          camOffset: [-18, 13, 14],
+          desc: 'Partition utara di blok selatan barat untuk Kelas Kemahiran al-Quran (KKQ).',
+          rooms: ['Makmal KKQ'],
+          nodeId: 'court_road',
+          isPartition: true
+        },
+        {
+          id: 'bilik-pingpong',
+          name: 'Bilik Pingpong',
+          zone: 'kemudahan',
+          floors: '1 Tingkat (Petak Selatan)',
+          x: -14, z: -7.8, labelY: 6.8,
+          camOffset: [-18, 13, 14],
+          desc: 'Partition selatan bersebelahan Makmal KKQ, menghadap jalan tengah berhampiran Gelanggang dan Kantin.',
+          rooms: ['Bilik Pingpong'],
+          nodeId: 'court_road',
+          isPartition: true
+        },
+        // --- Padang & Kuarters Lama ---
+        {
+          id: 'padang',
+          name: 'Padang',
+          zone: 'kemudahan',
+          floors: 'Kawasan Terbuka (Aras Lebih Rendah)',
+          x: 0, z: -72, labelY: 2.8,
+          camOffset: [34, 28, 34],
+          desc: 'Padang rumput luas di bahagian utara sekolah yang terletak pada teres tanah lebih rendah di bawah tebing jalan utara, diakses melalui tangga masuk padang.',
+          rooms: ['Padang Bola Sepak & Olahraga', 'Tangga Masuk Padang'],
+          nodeId: 'padang_entry',
+          isPartition: false
+        },
+        {
+          id: 'kuarters-lama',
+          name: 'Kuarters Lama (Tidak Digunakan)',
+          zone: 'latar',
+          floors: '1 Tingkat',
+          x: -34, z: 48, labelY: 6.2,
+          camOffset: [-20, 18, 20],
+          desc: 'Dua bangunan kuarters lama 1 tingkat di bahagian barat daya berhampiran jalan gelung yang kini tidak digunakan.',
+          rooms: ['Bangunan Kuarters Lama'],
+          nodeId: 'aspuri_entry',
+          isPartition: false,
+          hideUnlessZoomed: true
+        }
+      ];
+
+      var GRAPH_NODES = {
+        gate:          { x: 25, z: 83, label: 'Pondok Keselamatan (Pintu Masuk)' },
+        surau_jct:     { x: 34, z: 68, label: 'Simpang Surau Al-Qudwah' },
+        surau_north:   { x: 34, z: 54, label: 'Simpang Selatan Pejabat & Surau' },
+        aspuri_entry:  { x: 4,  z: 54, label: 'Laluan Masuk ASPURI' },
+        pejabat_road:  { x: 35, z: 40, label: 'Hadapan Pejabat & Parkir' },
+        pejabat_north: { x: 35, z: 27, label: 'Simpang Utara Pejabat' },
+        aspura_entry:  { x: 16, z: 26, label: 'Laluan Masuk ASPURA' },
+        pss_road:      { x: 35, z: 16, label: 'Hadapan Koperasi & Pusat Sumber' },
+        dewan_jct:     { x: 35, z: 2,  label: 'Simpang Dewan Terbuka' },
+        dm_jct:        { x: 10, z: 4,  label: 'Simpang Dewan Makan' },
+        kantin_jct:    { x: -5, z: 4,  label: 'Simpang Kantin & Jalan Utama Tengah' },
+        center_jct:    { x: 18, z: 2,  label: 'Laluan Bilik Guru & Dewan Terbuka' },
+        court_road:    { x: -5, z: -13, label: 'Jalan Tengah Sebelah Gelanggang' },
+        west_acad_jct: { x: -5, z: -34, label: 'Laluan Blok Kelas Barat' },
+        north_road_mid:{ x: 8,  z: -34, label: 'Laluan Antara Blok Barat & Timur' },
+        east_acad_mid: { x: 27, z: -20, label: 'Laluan Blok Kelas Timur' },
+        padang_entry:  { x: -4, z: -55, label: 'Tangga Turun ke Padang' }
+      };
+
+      var GRAPH_EDGES = [
+        ['gate', 'surau_jct'],
+        ['surau_jct', 'surau_north'],
+        ['surau_north', 'aspuri_entry'],
+        ['surau_north', 'pejabat_road'],
+        ['pejabat_road', 'pejabat_north'],
+        ['pejabat_north', 'aspura_entry'],
+        ['pejabat_north', 'pss_road'],
+        ['pss_road', 'dewan_jct'],
+        ['dewan_jct', 'center_jct'],
+        ['center_jct', 'dm_jct'],
+        ['dm_jct', 'aspura_entry'],
+        ['dm_jct', 'kantin_jct'],
+        ['kantin_jct', 'court_road'],
+        ['court_road', 'west_acad_jct'],
+        ['west_acad_jct', 'padang_entry'],
+        ['west_acad_jct', 'north_road_mid'],
+        ['north_road_mid', 'east_acad_mid'],
+        ['center_jct', 'east_acad_mid'],
+        ['dewan_jct', 'east_acad_mid']
+      ];
+
+      var TOUR_STOPS = [
+        {
+          locId: 'pondok-keselamatan',
+          title: '1. Pondok Keselamatan & Cerun Pintu Masuk',
+          caption: 'Pintu masuk rasmi SMA Al-Hasanah di aras tertinggi. Dari sini, jalan utama kampus menurun pada kecerunan 10 darjah ke arah utara.',
+          camPos: [50, getTerrainY(24, 81) + 22, 104],
+          target: [22, getTerrainY(24, 74) + 2, 74]
+        },
+        {
+          locId: 'surau-al-qudwah',
+          title: '2. Surau Al-Qudwah',
+          caption: 'Mercu tanda ibadat sekolah dengan bumbung limas merah terakota, dua menara penjuru hadapan, dan ruang mihrab oktagon di belakang.',
+          camPos: [50, getTerrainY(25, 68) + 20, 80],
+          target: [24, getTerrainY(25, 68) + 3, 67]
+        },
+        {
+          locId: 'pejabat',
+          title: '3. Pejabat, Wakaf & Blok Sokongan',
+          caption: 'Zon pengurusan 1 tingkat sepanjang cerun timur termasuk Pejabat, wakaf taman, serta partition Bilik Mesyuarat, Pusat Sumber, Bilik Kaunseling, dan Koperasi.',
+          camPos: [60, getTerrainY(27, 28) + 22, 42],
+          target: [27, getTerrainY(27, 24) + 2, 24]
+        },
+        {
+          locId: 'aspura',
+          title: '4. Zon Asrama (ASPURA & ASPURI)',
+          caption: 'Kedua-dua asrama putera dan puteri dibina 1 tingkat berteres mengikut cerun dengan halaman tengah terbuka dan bumbung genting coklat kemerahan.',
+          camPos: [-38, getTerrainY(2, 48) + 32, 64],
+          target: [2, getTerrainY(2, 48) + 2, 48]
+        },
+        {
+          locId: 'dewan-makan',
+          title: '5. Dewan Makan & Kantin',
+          caption: 'Pusat sajian sekolah 1 tingkat yang strategik di antara zon asrama di selatan dan zon akademik di utara.',
+          camPos: [-22, getTerrainY(1, 14) + 22, 34],
+          target: [1, getTerrainY(1, 14) + 2, 14]
+        },
+        {
+          locId: 'makmal-sains',
+          title: '6. Blok 2 Tingkat: Dewan Terbuka & Makmal Sains / RBT',
+          caption: 'Satu-satunya blok 2 tingkat di kampus. Aras bawah ialah Dewan Terbuka bertiang, manakala Aras 1 dibahagikan kepada partition Makmal Sains dan Makmal RBT.',
+          camPos: [54, getTerrainY(29, -7) + 20, 10],
+          target: [29, getTerrainY(29, -7) + 4, -7]
+        },
+        {
+          locId: '4-bukhari',
+          title: '7. Partition Kelas Akademik, Bilik Guru & Gelanggang',
+          caption: 'Setiap bilik darjah Tingkatan 1 hingga 5, Makmal Komputer, Makmal KKQ, Bilik SPBT, Stor Sukan, dan Bilik Disiplin dibahagikan mengikut partition tepat pada pelan dron.',
+          camPos: [-36, getTerrainY(8, -28) + 28, -14],
+          target: [8, getTerrainY(8, -28) + 2, -28]
+        },
+        {
+          locId: 'padang',
+          title: '8. Padang Sekolah (Teres Lebih Rendah)',
+          caption: 'Padang rumput luas di hujung utara yang terletak pada aras lebih rendah di bawah tebing kawasan akademik, diakses melalui tangga masuk padang.',
+          camPos: [40, getTerrainY(0, -72) + 30, -38],
+          target: [0, getTerrainY(0, -72) + 1, -72]
+        }
+      ];
+
+      var CAMERA_PRESETS = {
+        overview: { pos: [92, 68, 96], target: [8, 4, 8] },
+        entrance: { pos: [52, getTerrainY(24, 81) + 24, 108], target: [22, getTerrainY(24, 72) + 2, 72] },
+        surau:    { pos: [48, getTerrainY(25, 68) + 20, 82],  target: [24, getTerrainY(25, 68) + 3, 68] },
+        akademik: { pos: [-38, getTerrainY(8, -30) + 30, -14], target: [10, getTerrainY(10, -30) + 2, -30] },
+        asrama:   { pos: [-44, getTerrainY(2, 48) + 32, 64], target: [2, getTerrainY(2, 48) + 2, 48] },
+        padang:   { pos: [42, getTerrainY(0, -72) + 28, -36], target: [0, getTerrainY(0, -72), -72] },
+        top:      { pos: [4, 195, 16],  target: [4, 4, 8] }
+      };
+
+      var state = {
+        selectedId: null,
+        hoveredId: null,
+        activeZone: 'semua',
+        searchQuery: '',
+        showLabels: true,
+        lightingMode: 'day',
+        uiTheme: 'light',
+        routeNodes: [],
+        tourActive: false,
+        tourPlaying: false,
+        tourIndex: 0,
+        tourTimer: null
+      };
+
+      var els = {
+        container: document.getElementById('canvas-container'),
+        labelsLayer: document.getElementById('labels-layer'),
+        loadingOverlay: document.getElementById('loading-overlay'),
+        errorOverlay: document.getElementById('error-overlay'),
+        errorMessage: document.getElementById('error-message'),
+        sidebar: document.getElementById('sidebar-drawer'),
+        drawerBackdrop: document.getElementById('drawer-backdrop'),
+        btnMobileMenu: document.getElementById('btn-mobile-menu'),
+        tabDirectory: document.getElementById('tab-directory'),
+        tabWayfinding: document.getElementById('tab-wayfinding'),
+        panelDirectory: document.getElementById('panel-directory'),
+        panelWayfinding: document.getElementById('panel-wayfinding'),
+        searchInput: document.getElementById('search-input'),
+        btnClearSearch: document.getElementById('btn-clear-search'),
+        locationList: document.getElementById('location-list'),
+        routeStart: document.getElementById('route-start'),
+        routeEnd: document.getElementById('route-end'),
+        btnFindRoute: document.getElementById('btn-find-route'),
+        btnClearRoute: document.getElementById('btn-clear-route'),
+        routeSummary: document.getElementById('route-summary'),
+        routeEmptyHint: document.getElementById('route-empty-hint'),
+        routeDistance: document.getElementById('route-distance'),
+        routeDuration: document.getElementById('route-duration'),
+        routeSteps: document.getElementById('route-steps'),
+        infoCard: document.getElementById('info-card'),
+        infoZoneBadge: document.getElementById('info-zone-badge'),
+        infoTitle: document.getElementById('info-title'),
+        infoFloors: document.getElementById('info-floors'),
+        infoDistGate: document.getElementById('info-dist-gate'),
+        infoDesc: document.getElementById('info-desc'),
+        infoRooms: document.getElementById('info-rooms'),
+        btnCloseInfo: document.getElementById('btn-close-info'),
+        btnRouteHere: document.getElementById('btn-route-here'),
+        tourBar: document.getElementById('tour-bar'),
+        tourStepLabel: document.getElementById('tour-step-label'),
+        tourTitle: document.getElementById('tour-title'),
+        tourCaption: document.getElementById('tour-caption'),
+        btnTourToggle: document.getElementById('btn-tour-toggle'),
+        btnTourPrev: document.getElementById('btn-tour-prev'),
+        btnTourPlay: document.getElementById('btn-tour-play'),
+        btnTourNext: document.getElementById('btn-tour-next'),
+        btnCloseTour: document.getElementById('btn-close-tour'),
+        btnLabelsToggle: document.getElementById('btn-labels-toggle'),
+        btnLightingToggle: document.getElementById('btn-lighting-toggle'),
+        lightingLabel: document.getElementById('lighting-label'),
+        btnThemeToggle: document.getElementById('btn-theme-toggle'),
+        themeLabel: document.getElementById('theme-label'),
+        btnHelp: document.getElementById('btn-help'),
+        helpModal: document.getElementById('help-modal'),
+        btnCloseHelp: document.getElementById('btn-close-help'),
+        btnOkHelp: document.getElementById('btn-ok-help'),
+        btnCompassReset: document.getElementById('btn-compass-reset'),
+        compassDial: document.getElementById('compass-dial'),
+        hoverTooltip: document.getElementById('hover-tooltip'),
+        btnRetryLoad: document.getElementById('btn-retry-load')
+      };
+
+      var scene, camera, renderer, raycaster;
+      var sunLight, hemiLight, fillLight;
+      var interactiveMeshes = [];
+      var buildingGroups = {};
+      var labelElements = {};
+      var streetLampLights = [];
+      var windowMaterials = [];
+      var routeGroup = null;
+      var routePulses = [];
+      var animFrameId = null;
+
+      var camCtrl = {
+        target: null,
+        desiredTarget: null,
+        spherical: { radius: 144, theta: 0.72, phi: 1.02 },
+        desiredSpherical: { radius: 144, theta: 0.72, phi: 1.02 },
+        minRadius: 18,
+        maxRadius: 230,
+        minPhi: 0.14,
+        maxPhi: Math.PI / 2 - 0.08,
+        isDragging: false,
+        dragMode: 'orbit',
+        prevX: 0,
+        prevY: 0,
+        pointerDownX: 0,
+        pointerDownY: 0,
+        pinchStartDist: 0,
+        pinchStartRadius: 144
+      };
+
+      function showError(msg) {
+        els.loadingOverlay.hidden = true;
+        els.errorMessage.textContent = msg;
+        els.errorOverlay.hidden = false;
+      }
+
+      function createCanvasTexture(w, h, drawFn, repeatX, repeatY) {
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        drawFn(ctx, w, h);
+        var tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        if (repeatX || repeatY) {
+          tex.repeat.set(repeatX || 1, repeatY || 1);
+        }
+        return tex;
+      }
+
+      function buildTextures() {
+        var metalRoofTex = createCanvasTexture(128, 128, function (ctx, w, h) {
+          ctx.fillStyle = '#A83834';
+          ctx.fillRect(0, 0, w, h);
+          for (var x = 0; x < w; x += 8) {
+            ctx.fillStyle = 'rgba(0,0,0,0.14)';
+            ctx.fillRect(x, 0, 2, h);
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.fillRect(x + 2, 0, 2, h);
+          }
+        }, 4, 4);
+
+        var tileRoofTex = createCanvasTexture(128, 128, function (ctx, w, h) {
+          ctx.fillStyle = '#7E453D';
+          ctx.fillRect(0, 0, w, h);
+          for (var y = 0; y < h; y += 10) {
+            ctx.fillStyle = 'rgba(0,0,0,0.18)';
+            ctx.fillRect(0, y, w, 2);
+            for (var x = (y % 20 === 0 ? 0 : 8); x < w; x += 16) {
+              ctx.fillStyle = 'rgba(255,255,255,0.06)';
+              ctx.fillRect(x, y + 2, 12, 6);
+            }
+          }
+        }, 4, 4);
+
+        var surauRoofTex = createCanvasTexture(128, 128, function (ctx, w, h) {
+          ctx.fillStyle = '#C55A44';
+          ctx.fillRect(0, 0, w, h);
+          for (var y = 0; y < h; y += 10) {
+            ctx.fillStyle = 'rgba(70,18,12,0.18)';
+            ctx.fillRect(0, y, w, 2);
+            for (var x = 0; x < w; x += 14) {
+              ctx.fillStyle = 'rgba(255,220,200,0.09)';
+              ctx.fillRect(x, y + 2, 10, 6);
+            }
+          }
+        }, 3, 3);
+
+        var grassTex = createCanvasTexture(256, 256, function (ctx, w, h) {
+          ctx.fillStyle = '#6A944F';
+          ctx.fillRect(0, 0, w, h);
+          for (var i = 0; i < 1600; i++) {
+            var gx = (i * 53) % w;
+            var gy = (i * 97) % h;
+            ctx.fillStyle = i % 3 === 0 ? 'rgba(84,122,58,0.35)' : 'rgba(130,164,96,0.22)';
+            ctx.fillRect(gx, gy, 3, 3);
+          }
+        }, 28, 28);
+
+        var asphaltTex = createCanvasTexture(128, 128, function (ctx, w, h) {
+          ctx.fillStyle = '#6E7378';
+          ctx.fillRect(0, 0, w, h);
+          for (var i = 0; i < 600; i++) {
+            var ax = (i * 37) % w;
+            var ay = (i * 71) % h;
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+            ctx.fillRect(ax, ay, 2, 2);
+          }
+        }, 8, 8);
+
+        var brickTex = createCanvasTexture(64, 64, function (ctx, w, h) {
+          ctx.fillStyle = '#A86A5C';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(60,30,24,0.28)';
+          ctx.lineWidth = 1;
+          for (var y = 0; y < h; y += 8) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(w, y);
+            ctx.stroke();
+          }
+        }, 6, 6);
+
+        var courtTex = createCanvasTexture(512, 256, function (ctx, w, h) {
+          ctx.fillStyle = '#2E86C1';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#28A76B';
+          ctx.fillRect(24, 18, w - 48, h - 36);
+          ctx.fillStyle = '#2E86C1';
+          ctx.fillRect(42, 34, w - 84, h - 68);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(42, 34, w - 84, h - 68);
+          ctx.beginPath();
+          ctx.moveTo(w / 2, 34);
+          ctx.lineTo(w / 2, h - 34);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(w / 2, h / 2, 26, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(42, h / 2, 42, -Math.PI / 2, Math.PI / 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(w - 42, h / 2, 42, Math.PI / 2, Math.PI * 1.5);
+          ctx.stroke();
+        }, 1, 1);
+
+        var padangTex = createCanvasTexture(512, 320, function (ctx, w, h) {
+          ctx.fillStyle = '#5D8C46';
+          ctx.fillRect(0, 0, w, h);
+          for (var x = 0; x < w; x += 32) {
+            ctx.fillStyle = (x / 32) % 2 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.035)';
+            ctx.fillRect(x, 0, 32, h);
+          }
+          ctx.fillStyle = 'rgba(176,162,126,0.22)';
+          ctx.beginPath();
+          ctx.ellipse(w * 0.45, h * 0.55, 65, 36, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(32, 26, w - 64, h - 52);
+          ctx.beginPath();
+          ctx.moveTo(w / 2, 26);
+          ctx.lineTo(w / 2, h - 26);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(w / 2, h / 2, 34, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeRect(32, h / 2 - 48, 52, 96);
+          ctx.strokeRect(w - 84, h / 2 - 48, 52, 96);
+        }, 1, 1);
+
+        return {
+          metalRoof: metalRoofTex,
+          tileRoof: tileRoofTex,
+          surauRoof: surauRoofTex,
+          grass: grassTex,
+          asphalt: asphaltTex,
+          brick: brickTex,
+          court: courtTex,
+          padang: padangTex
+        };
+      }
+
+      function registerLocationGroup(locId, group) {
+        buildingGroups[locId] = group;
+        group.traverse(function (obj) {
+          if (obj.isMesh) {
+            obj.userData.locId = locId;
+            interactiveMeshes.push(obj);
+          }
+        });
+        scene.add(group);
+      }
+
+      function createConformingSurface(cx, cz, widthX, lengthZ, rotY, material, yOffset, segX, segZ) {
+        var geom = new THREE.PlaneGeometry(widthX, lengthZ, segX || 6, segZ || 24);
+        geom.rotateX(-Math.PI / 2);
+        var pos = geom.attributes.position;
+        var cosR = Math.cos(rotY || 0);
+        var sinR = Math.sin(rotY || 0);
+        for (var i = 0; i < pos.count; i++) {
+          var lx = pos.getX(i);
+          var lz = pos.getZ(i);
+          var wx = cx + lx * cosR + lz * sinR;
+          var wz = cz - lx * sinR + lz * cosR;
+          pos.setXYZ(i, wx, getTerrainY(wx, wz) + (yOffset || 0.08), wz);
+        }
+        geom.computeVertexNormals();
+        var mesh = new THREE.Mesh(geom, material);
+        mesh.receiveShadow = true;
+        return mesh;
+      }
+
+      function createGableRoof(length, width, ridgeHeight, material, alongZ) {
+        var shape = new THREE.Shape();
+        var halfW = width / 2;
+        shape.moveTo(-halfW, 0);
+        shape.lineTo(halfW, 0);
+        shape.lineTo(0, ridgeHeight);
+        shape.closePath();
+
+        var geom = new THREE.ExtrudeGeometry(shape, { steps: 1, depth: length, bevelEnabled: false });
+        geom.translate(0, 0, -length / 2);
+        var mesh = new THREE.Mesh(geom, material);
+        if (!alongZ) {
+          mesh.rotation.y = Math.PI / 2;
+        }
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      }
+
+      function createHippedRoof(widthX, lengthZ, height, material) {
+        var geom = new THREE.ConeGeometry(Math.SQRT1_2, height, 4);
+        geom.rotateY(Math.PI / 4);
+        geom.scale(widthX, 1, lengthZ);
+        geom.translate(0, height / 2, 0);
+        var mesh = new THREE.Mesh(geom, material);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      }
+
+      // Build a Partitioned 1-Storey Block:
+      // Each room partition has its own clickable mesh group (body, door, windows, partition dividers, and roof section)
+      function createPartitionedBlock(opts) {
+        var x = opts.x;
+        var zStart = opts.zStart; // North edge
+        var zEnd = opts.zEnd;     // South edge
+        var w = opts.w;
+        var h = opts.h || 3.4;
+        var roofH = opts.roofH || 1.8;
+        var partitions = opts.partitions; // Array of { id }
+        var totalLen = zEnd - zStart;
+        var partLen = totalLen / partitions.length;
+        var baseY = getTerrainY(x, zEnd - totalLen * 0.15);
+
+        // Shared continuous concrete retaining foundation plinth
+        var plinthH = 4.6;
+        var plinth = new THREE.Mesh(
+          new THREE.BoxGeometry(w + 1.3, plinthH, totalLen + 1.2),
+          opts.mats.foundation
+        );
+        plinth.position.set(x, baseY + 0.25 - plinthH / 2, (zStart + zEnd) / 2);
+        plinth.castShadow = true;
+        plinth.receiveShadow = true;
+        scene.add(plinth);
+
+        // Individual room partition bays
+        partitions.forEach(function (part, idx) {
+          var pz = zStart + partLen * (idx + 0.5);
+          var pGroup = new THREE.Group();
+
+          // Room wall box (slightly inset by 0.08m so crisp architectural divider pilasters stand out)
+          var bayD = partLen - 0.12;
+          var body = new THREE.Mesh(new THREE.BoxGeometry(w, h, bayD), opts.mats.wall);
+          body.position.y = 0.25 + h / 2;
+          body.castShadow = true;
+          body.receiveShadow = true;
+          pGroup.add(body);
+
+          // Classroom door + window on both long sides
+          var winW = Math.max(1.2, bayD * 0.5);
+          var winL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.05, winW), opts.mats.window);
+          winL.position.set(-w / 2 - 0.02, 0.25 + h * 0.58, -bayD * 0.12);
+          var winR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.05, winW), opts.mats.window);
+          winR.position.set(w / 2 + 0.02, 0.25 + h * 0.58, -bayD * 0.12);
+          pGroup.add(winL, winR);
+
+          // Classroom entrance door on corridor side
+          var doorSide = opts.doorSide || 1; // +1 East, -1 West
+          var door = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.15, 1.0), opts.mats.door);
+          door.position.set(doorSide * (w / 2 + 0.02), 0.25 + 1.075, bayD * 0.3);
+          pGroup.add(door);
+
+          // Visible concrete partition divider wall/pilaster strip between bays (visible from side & roof edge)
+          var dividerFront = new THREE.Mesh(new THREE.BoxGeometry(w + 0.36, h + 0.1, 0.2), opts.mats.divider);
+          dividerFront.position.set(0, 0.25 + h / 2, -partLen / 2);
+          pGroup.add(dividerFront);
+
+          if (idx === partitions.length - 1) {
+            var dividerBack = new THREE.Mesh(new THREE.BoxGeometry(w + 0.36, h + 0.1, 0.2), opts.mats.divider);
+            dividerBack.position.set(0, 0.25 + h / 2, partLen / 2);
+            pGroup.add(dividerBack);
+          }
+
+          // Partitioned roof bay so clicking/hovering highlights the exact bay's roof too!
+          var roofBayLen = partLen + (idx === 0 || idx === partitions.length - 1 ? 0.55 : 0.02);
+          var roofOffsetZ = idx === 0 ? -0.25 : (idx === partitions.length - 1 ? 0.25 : 0);
+          var roofBay = createGableRoof(roofBayLen, w + 1.15, roofH, opts.roofMat, true);
+          roofBay.position.set(0, 0.25 + h, roofOffsetZ);
+          pGroup.add(roofBay);
+
+          // Subtle partition ridge seam line on roof so each room bay is visually distinct from above
+          if (idx > 0) {
+            var seam = new THREE.Mesh(new THREE.BoxGeometry(w + 1.22, 0.14, 0.14), opts.mats.roofSeam);
+            seam.position.set(0, 0.25 + h + 0.12, -partLen / 2);
+            pGroup.add(seam);
+          }
+
+          pGroup.position.set(x, baseY, pz);
+          registerLocationGroup(part.id, pGroup);
+        });
+      }
+
+      // Standard single-unit 1-storey building with deep retaining foundation plinth
+      function createSchoolBlock(opts) {
+        var group = new THREE.Group();
+        var w = opts.w;
+        var d = opts.d;
+        var h = opts.h || 3.4;
+        var alongZ = opts.alongZ !== undefined ? opts.alongZ : (d >= w);
+        var baseY = opts.baseY !== undefined ? opts.baseY : getTerrainY(opts.x, opts.z + d * 0.35);
+
+        var plinthH = 4.8;
+        var plinth = new THREE.Mesh(
+          new THREE.BoxGeometry(w + 1.2, plinthH, d + 1.2),
+          opts.mats.foundation
+        );
+        plinth.position.y = 0.25 - plinthH / 2;
+        plinth.castShadow = true;
+        plinth.receiveShadow = true;
+        group.add(plinth);
+
+        var body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), opts.mats.wall);
+        body.position.y = 0.25 + h / 2;
+        body.castShadow = true;
+        body.receiveShadow = true;
+        group.add(body);
+
+        var winMat = opts.mats.window;
+        var winH = 1.05;
+        var winY = 0.25 + h * 0.56;
+        if (alongZ) {
+          var countZ = Math.max(2, Math.floor(d / 3.4));
+          var stepZ = (d - 1.6) / countZ;
+          for (var i = 0; i < countZ; i++) {
+            var wz = -d / 2 + 0.8 + stepZ * (i + 0.5);
+            var wMeshL = new THREE.Mesh(new THREE.BoxGeometry(0.12, winH, stepZ * 0.65), winMat);
+            wMeshL.position.set(-w / 2 - 0.02, winY, wz);
+            group.add(wMeshL);
+            var wMeshR = new THREE.Mesh(new THREE.BoxGeometry(0.12, winH, stepZ * 0.65), winMat);
+            wMeshR.position.set(w / 2 + 0.02, winY, wz);
+            group.add(wMeshR);
+          }
+        } else {
+          var countX = Math.max(2, Math.floor(w / 3.4));
+          var stepX = (w - 1.6) / countX;
+          for (var j = 0; j < countX; j++) {
+            var wx = -w / 2 + 0.8 + stepX * (j + 0.5);
+            var wMeshF = new THREE.Mesh(new THREE.BoxGeometry(stepX * 0.65, winH, 0.12), winMat);
+            wMeshF.position.set(wx, winY, d / 2 + 0.02);
+            group.add(wMeshF);
+            var wMeshB = new THREE.Mesh(new THREE.BoxGeometry(stepX * 0.65, winH, 0.12), winMat);
+            wMeshB.position.set(wx, winY, -d / 2 - 0.02);
+            group.add(wMeshB);
+          }
+        }
+
+        var roofOverhang = 1.1;
+        var roofH = opts.roofH || 2.0;
+        var roof;
+        if (opts.hipped) {
+          roof = createHippedRoof(w + roofOverhang, d + roofOverhang, roofH, opts.roofMat);
+        } else {
+          var len = alongZ ? (d + roofOverhang) : (w + roofOverhang);
+          var span = alongZ ? (w + roofOverhang) : (d + roofOverhang);
+          roof = createGableRoof(len, span, roofH, opts.roofMat, alongZ);
+        }
+        roof.position.y = 0.25 + h;
+        group.add(roof);
+
+        group.position.set(opts.x, baseY, opts.z);
+        return group;
+      }
+
+      // Courtyard Dormitory (ASPURA / ASPURI)
+      function createCourtyardDorm(x, z, outerW, outerD, wingT, mats) {
+        var group = new THREE.Group();
+        var h = 3.5;
+        var baseY = getTerrainY(x, z + outerD * 0.3);
+
+        var foundH = 5.4;
+        var foundation = new THREE.Mesh(new THREE.BoxGeometry(outerW + 0.8, foundH, outerD + 0.8), mats.foundation);
+        foundation.position.y = 0.22 - foundH / 2;
+        foundation.castShadow = true;
+        foundation.receiveShadow = true;
+        group.add(foundation);
+
+        var courtSlab = new THREE.Mesh(new THREE.BoxGeometry(outerW, 0.24, outerD), mats.courtyard);
+        courtSlab.position.y = 0.12;
+        courtSlab.receiveShadow = true;
+        group.add(courtSlab);
+
+        var wings = [
+          { wx: 0, wz: -(outerD - wingT) / 2, w: outerW, d: wingT, alongZ: false },
+          { wx: 0, wz: (outerD - wingT) / 2, w: outerW, d: wingT, alongZ: false },
+          { wx: -(outerW - wingT) / 2, wz: 0, w: wingT, d: outerD - wingT * 1.9, alongZ: true },
+          { wx: (outerW - wingT) / 2, wz: 0, w: wingT, d: outerD - wingT * 1.9, alongZ: true }
+        ];
+
+        wings.forEach(function (wg) {
+          var wall = new THREE.Mesh(new THREE.BoxGeometry(wg.w, h, wg.d), mats.wall);
+          wall.position.set(wg.wx, 0.24 + h / 2, wg.wz);
+          wall.castShadow = true;
+          wall.receiveShadow = true;
+          group.add(wall);
+
+          var count = Math.max(2, Math.floor((wg.alongZ ? wg.d : wg.w) / 3.8));
+          for (var i = 0; i < count; i++) {
+            var frac = (i + 0.5) / count - 0.5;
+            if (!wg.alongZ) {
+              var win = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.0, 0.14), mats.window);
+              var side = wg.wz < 0 ? -wg.d / 2 - 0.02 : wg.d / 2 + 0.02;
+              win.position.set(frac * (wg.w - 3), 2.1, wg.wz + side);
+              group.add(win);
+            } else {
+              var winS = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.0, 1.8), mats.window);
+              var sideX = wg.wx < 0 ? -wg.w / 2 - 0.02 : wg.w / 2 + 0.02;
+              winS.position.set(wg.wx + sideX, 2.1, frac * (wg.d - 2));
+              group.add(winS);
+            }
+          }
+        });
+
+        var northRoof = createGableRoof(outerW + 1.0, wingT + 1.2, 2.1, mats.tileRoof, false);
+        northRoof.position.set(0, 0.24 + h, -(outerD - wingT) / 2);
+        group.add(northRoof);
+
+        var southRoof = createGableRoof(outerW + 1.0, wingT + 1.2, 2.1, mats.tileRoof, false);
+        southRoof.position.set(0, 0.24 + h, (outerD - wingT) / 2);
+        group.add(southRoof);
+
+        var westRoof = createGableRoof(outerD - wingT + 0.6, wingT + 1.2, 2.1, mats.tileRoof, true);
+        westRoof.position.set(-(outerW - wingT) / 2, 0.24 + h, 0);
+        group.add(westRoof);
+
+        var eastRoof = createGableRoof(outerD - wingT + 0.6, wingT + 1.2, 2.1, mats.tileRoof, true);
+        eastRoof.position.set((outerW - wingT) / 2, 0.24 + h, 0);
+        group.add(eastRoof);
+
+        [
+          [-(outerW - wingT) / 2, -(outerD - wingT) / 2],
+          [(outerW - wingT) / 2, -(outerD - wingT) / 2],
+          [-(outerW - wingT) / 2, (outerD - wingT) / 2],
+          [(outerW - wingT) / 2, (outerD - wingT) / 2]
+        ].forEach(function (c) {
+          var cap = createHippedRoof(wingT + 1.3, wingT + 1.3, 2.25, mats.tileRoof);
+          cap.position.set(c[0], 0.24 + h, c[1]);
+          group.add(cap);
+        });
+
+        group.position.set(x, baseY, z);
+        return group;
+      }
+
+      // Surau Al-Qudwah
+      function createSurauAlQudwah(x, z, mats) {
+        var group = new THREE.Group();
+        var w = 13.5, d = 14.5, h = 4.2;
+        var baseY = getTerrainY(x, z + d * 0.35);
+
+        var foundH = 5.0;
+        var base = new THREE.Mesh(new THREE.BoxGeometry(w + 1.6, foundH, d + 1.6), mats.foundation);
+        base.position.y = 0.45 - foundH / 2;
+        base.castShadow = true;
+        base.receiveShadow = true;
+        group.add(base);
+
+        for (var s = 0; s < 6; s++) {
+          var step = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.35, 0.65), mats.concrete);
+          step.position.set(0, 0.25 - s * 0.28, -d / 2 - 1.1 - s * 0.6);
+          step.castShadow = true;
+          step.receiveShadow = true;
+          group.add(step);
+        }
+
+        var body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats.wall);
+        body.position.y = 0.45 + h / 2;
+        body.castShadow = true;
+        body.receiveShadow = true;
+        group.add(body);
+
+        for (var i = -1; i <= 1; i++) {
+          var winE = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.8, 2.2), mats.window);
+          winE.position.set(w / 2 + 0.03, 2.7, i * 3.8);
+          group.add(winE);
+          var winW = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.8, 2.2), mats.window);
+          winW.position.set(-w / 2 - 0.03, 2.7, i * 3.8);
+          group.add(winW);
+        }
+
+        var lowerRoof = createHippedRoof(w + 2.4, d + 2.4, 2.0, mats.metalRoof);
+        lowerRoof.position.y = 0.45 + h - 0.1;
+        group.add(lowerRoof);
+
+        var upperRoof = createHippedRoof(w + 0.6, d + 0.6, 3.6, mats.surauRoof);
+        upperRoof.position.y = 0.45 + h + 0.5;
+        group.add(upperRoof);
+
+        [-1, 1].forEach(function (side) {
+          var turretWall = new THREE.Mesh(new THREE.BoxGeometry(2.5, h + 1.0, 2.5), mats.wall);
+          turretWall.position.set(side * (w / 2 - 0.5), 0.45 + (h + 1.0) / 2, -d / 2 + 0.5);
+          turretWall.castShadow = true;
+          group.add(turretWall);
+
+          var turretRoof = createHippedRoof(3.1, 3.1, 2.3, mats.metalRoof);
+          turretRoof.position.set(side * (w / 2 - 0.5), 0.45 + h + 1.0, -d / 2 + 0.5);
+          group.add(turretRoof);
+        });
+
+        var mihrabBody = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, h - 0.4, 8), mats.wall);
+        mihrabBody.position.set(-0.6, 0.45 + (h - 0.4) / 2, d / 2 + 1.2);
+        mihrabBody.castShadow = true;
+        group.add(mihrabBody);
+
+        var mihrabRoof = new THREE.Mesh(new THREE.ConeGeometry(2.9, 2.2, 8), mats.surauRoof);
+        mihrabRoof.position.set(-0.6, 0.45 + h - 0.4 + 1.1, d / 2 + 1.2);
+        mihrabRoof.castShadow = true;
+        group.add(mihrabRoof);
+
+        group.position.set(x, baseY, z);
+        group.rotation.y = -0.14;
+        return group;
+      }
+
+      // 2-Storey Block split into 3 clickable partitions:
+      // Ground floor: dewan-terbuka | Aras 1 North: makmal-sains | Aras 1 South: makmal-rbt
+      function createPartitionedTwoStoreyBlock(x, zCenter, mats) {
+        var w = 10.5, d = 17.6;
+        var hGround = 3.8;
+        var hUpper = 3.5;
+        var baseY = getTerrainY(x, zCenter + d * 0.35);
+
+        // 1. Aras Bawah: Dewan Terbuka
+        var dewanGroup = new THREE.Group();
+        var foundH = 3.6;
+        var floorSlab = new THREE.Mesh(new THREE.BoxGeometry(w + 1.4, foundH, d + 1.4), mats.foundation);
+        floorSlab.position.y = 0.3 - foundH / 2;
+        floorSlab.castShadow = true;
+        floorSlab.receiveShadow = true;
+        dewanGroup.add(floorSlab);
+
+        var stage = new THREE.Mesh(new THREE.BoxGeometry(w - 2.0, 0.55, 3.2), mats.courtyard);
+        stage.position.set(0, 0.42, -d / 2 + 2.0);
+        stage.receiveShadow = true;
+        dewanGroup.add(stage);
+
+        for (var i = 0; i < 5; i++) {
+          var cz = -d / 2 + 0.5 + (i * (d - 1.0)) / 4;
+          [-w / 2 + 0.45, w / 2 - 0.45].forEach(function (cx) {
+            var col = new THREE.Mesh(new THREE.BoxGeometry(0.55, hGround, 0.55), mats.wall);
+            col.position.set(cx, 0.3 + hGround / 2, cz);
+            col.castShadow = true;
+            col.receiveShadow = true;
+            dewanGroup.add(col);
+          });
+        }
+
+        var midSlab = new THREE.Mesh(new THREE.BoxGeometry(w + 1.6, 0.4, d + 1.6), mats.concrete);
+        midSlab.position.y = 0.3 + hGround + 0.2;
+        midSlab.castShadow = true;
+        midSlab.receiveShadow = true;
+        dewanGroup.add(midSlab);
+
+        var rail = new THREE.Mesh(new THREE.BoxGeometry(w + 1.5, 0.9, d + 1.5), mats.railing);
+        rail.position.y = 0.3 + hGround + 0.85;
+        dewanGroup.add(rail);
+
+        dewanGroup.position.set(x, baseY, zCenter);
+        registerLocationGroup('dewan-terbuka', dewanGroup);
+
+        // 2. Aras 1 Partitions: Makmal Sains (North) & Makmal RBT (South)
+        var upperFloorY = baseY + 0.3 + hGround + 0.4;
+        var halfD = d / 2;
+        [
+          { id: 'makmal-sains', zOff: -halfD / 2, roofExtra: -0.45 },
+          { id: 'makmal-rbt',   zOff:  halfD / 2, roofExtra:  0.45 }
+        ].forEach(function (lab, idx) {
+          var lGroup = new THREE.Group();
+          var labD = halfD - 0.22;
+          var uWall = new THREE.Mesh(new THREE.BoxGeometry(w - 0.6, hUpper, labD), mats.wall);
+          uWall.position.y = hUpper / 2;
+          uWall.castShadow = true;
+          uWall.receiveShadow = true;
+          lGroup.add(uWall);
+
+          // Divider pilaster between Makmal Sains and Makmal RBT
+          if (idx === 0) {
+            var sep = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, hUpper + 0.1, 0.24), mats.divider);
+            sep.position.set(0, hUpper / 2, halfD / 2);
+            lGroup.add(sep);
+          }
+
+          // Windows on both sides
+          [-2.0, 2.0].forEach(function (wz) {
+            [-1, 1].forEach(function (side) {
+              var wMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.25, 2.4), mats.window);
+              wMesh.position.set(side * ((w - 0.6) / 2 + 0.03), hUpper * 0.56, wz);
+              lGroup.add(wMesh);
+            });
+          });
+
+          // Partitioned roof half
+          var roofHalf = createGableRoof(halfD + 0.95, w + 2.4, 2.5, mats.metalRoof, true);
+          roofHalf.position.set(0, hUpper, lab.roofExtra);
+          lGroup.add(roofHalf);
+
+          lGroup.position.set(x, upperFloorY, zCenter + lab.zOff);
+          registerLocationGroup(lab.id, lGroup);
+        });
+      }
+
+      function createShadeTree(x, z, scale, mats) {
+        var g = new THREE.Group();
+        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * scale, 0.34 * scale, 2.8 * scale, 6), mats.trunk);
+        trunk.position.y = 1.4 * scale;
+        trunk.castShadow = true;
+        g.add(trunk);
+
+        var crown1 = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1 * scale, 1), mats.foliageDark);
+        crown1.position.set(0, 3.4 * scale, 0);
+        crown1.scale.y = 0.78;
+        crown1.castShadow = true;
+        crown1.receiveShadow = true;
+        g.add(crown1);
+
+        var crown2 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5 * scale, 1), mats.foliageLight);
+        crown2.position.set(0.8 * scale, 3.8 * scale, 0.5 * scale);
+        crown2.scale.y = 0.75;
+        crown2.castShadow = true;
+        g.add(crown2);
+
+        g.position.set(x, getTerrainY(x, z) - 0.15, z);
+        return g;
+      }
+
+      function createPalmTree(x, z, scale, mats) {
+        var g = new THREE.Group();
+        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.28 * scale, 4.4 * scale, 6), mats.trunk);
+        trunk.position.y = 2.2 * scale;
+        trunk.castShadow = true;
+        g.add(trunk);
+
+        for (var i = 0; i < 6; i++) {
+          var angle = (i / 6) * Math.PI * 2;
+          var frond = new THREE.Mesh(new THREE.ConeGeometry(0.75 * scale, 3.2 * scale, 4), mats.palm);
+          frond.position.set(Math.cos(angle) * 1.2 * scale, 4.3 * scale, Math.sin(angle) * 1.2 * scale);
+          frond.rotation.z = -Math.PI / 2.6;
+          frond.rotation.y = -angle;
+          frond.castShadow = true;
+          g.add(frond);
+        }
+        g.position.set(x, getTerrainY(x, z) - 0.15, z);
+        return g;
+      }
+
+      function createParkedCar(x, z, rotY, colorHex) {
+        var g = new THREE.Group();
+        var bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.25 });
+        var glassMat = new THREE.MeshStandardMaterial({ color: 0x243442, roughness: 0.2, metalness: 0.5 });
+        var base = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.65, 4.0), bodyMat);
+        base.position.y = 0.45;
+        base.castShadow = true;
+        g.add(base);
+        var cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.55, 2.0), glassMat);
+        cabin.position.set(0, 1.0, -0.15);
+        cabin.castShadow = true;
+        g.add(cabin);
+        g.position.set(x, getTerrainY(x, z) + 0.08, z);
+        g.rotation.y = rotY;
+        return g;
+      }
+
+      function createStreetLamp(x, z, mats) {
+        var y0 = getTerrainY(x, z);
+        var g = new THREE.Group();
+        var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 5.2, 6), mats.darkMetal);
+        pole.position.y = 2.6;
+        g.add(pole);
+        var bulbMat = new THREE.MeshStandardMaterial({ color: 0xFFF3C4, emissive: 0xFFBA42, emissiveIntensity: 0.0 });
+        var lampHead = new THREE.Mesh(new THREE.SphereGeometry(0.26, 8, 8), bulbMat);
+        lampHead.position.y = 5.3;
+        g.add(lampHead);
+
+        var ptLight = new THREE.PointLight(0xFFC15E, 0, 26, 1.8);
+        ptLight.position.set(x, y0 + 5.2, z);
+        scene.add(ptLight);
+        streetLampLights.push({ light: ptLight, bulbMat: bulbMat });
+
+        g.position.set(x, y0, z);
+        scene.add(g);
+      }
+
+      function buildScene() {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xC9DFF0);
+        scene.fog = new THREE.FogExp2(0xC9DFF0, 0.0021);
+
+        var w = els.container.clientWidth || window.innerWidth;
+        var h = els.container.clientHeight || window.innerHeight;
+        camera = new THREE.PerspectiveCamera(42, w / h, 0.5, 680);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        els.container.innerHTML = '';
+        els.container.appendChild(renderer.domElement);
+
+        raycaster = new THREE.Raycaster();
+
+        hemiLight = new THREE.HemisphereLight(0xE8F4FF, 0x5C7848, 0.72);
+        hemiLight.position.set(0, 140, 0);
+        scene.add(hemiLight);
+
+        sunLight = new THREE.DirectionalLight(0xFFF6E5, 1.15);
+        sunLight.position.set(90, 130, 75);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.width = 2048;
+        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.camera.near = 20;
+        sunLight.shadow.camera.far = 360;
+        var dCam = 125;
+        sunLight.shadow.camera.left = -dCam;
+        sunLight.shadow.camera.right = dCam;
+        sunLight.shadow.camera.top = dCam;
+        sunLight.shadow.camera.bottom = -dCam;
+        sunLight.shadow.bias = -0.0006;
+        scene.add(sunLight);
+
+        fillLight = new THREE.DirectionalLight(0xB8D4F0, 0.28);
+        fillLight.position.set(-70, 60, -60);
+        scene.add(fillLight);
+
+        var tex = buildTextures();
+
+        var winMat = new THREE.MeshStandardMaterial({
+          color: 0x3A556A,
+          roughness: 0.25,
+          metalness: 0.45,
+          emissive: 0xFFCC70,
+          emissiveIntensity: 0.0
+        });
+        windowMaterials.push(winMat);
+
+        var mats = {
+          wall: new THREE.MeshStandardMaterial({ color: 0xF3EFE6, roughness: 0.85 }),
+          wallOld: new THREE.MeshStandardMaterial({ color: 0xC9C3B8, roughness: 0.92 }),
+          divider: new THREE.MeshStandardMaterial({ color: 0xD4CEC2, roughness: 0.88 }),
+          door: new THREE.MeshStandardMaterial({ color: 0x7A4B33, roughness: 0.75 }),
+          roofSeam: new THREE.MeshStandardMaterial({ color: 0x6F2320, roughness: 0.7 }),
+          foundation: new THREE.MeshStandardMaterial({ color: 0xB8B2A7, roughness: 0.92 }),
+          metalRoof: new THREE.MeshStandardMaterial({ map: tex.metalRoof, roughness: 0.58, metalness: 0.12 }),
+          tileRoof: new THREE.MeshStandardMaterial({ map: tex.tileRoof, roughness: 0.78 }),
+          surauRoof: new THREE.MeshStandardMaterial({ map: tex.surauRoof, roughness: 0.72 }),
+          oldRoof: new THREE.MeshStandardMaterial({ color: 0x565B60, roughness: 0.85 }),
+          concrete: new THREE.MeshStandardMaterial({ color: 0xCFCBC3, roughness: 0.9 }),
+          courtyard: new THREE.MeshStandardMaterial({ color: 0xDDD6C9, roughness: 0.88 }),
+          railing: new THREE.MeshStandardMaterial({ color: 0xE5E0D5, roughness: 0.8 }),
+          window: winMat,
+          asphalt: new THREE.MeshStandardMaterial({ map: tex.asphalt, roughness: 0.92 }),
+          brick: new THREE.MeshStandardMaterial({ map: tex.brick, roughness: 0.85 }),
+          grass: new THREE.MeshStandardMaterial({ map: tex.grass, roughness: 0.95 }),
+          padang: new THREE.MeshStandardMaterial({ map: tex.padang, roughness: 0.92 }),
+          court: new THREE.MeshStandardMaterial({ map: tex.court, roughness: 0.72 }),
+          trunk: new THREE.MeshStandardMaterial({ color: 0x6B4F3A, roughness: 0.92 }),
+          foliageDark: new THREE.MeshStandardMaterial({ color: 0x346238, roughness: 0.88 }),
+          foliageLight: new THREE.MeshStandardMaterial({ color: 0x4E8349, roughness: 0.85 }),
+          palm: new THREE.MeshStandardMaterial({ color: 0x3D7538, roughness: 0.82 }),
+          darkMetal: new THREE.MeshStandardMaterial({ color: 0x343B42, roughness: 0.5, metalness: 0.5 }),
+          yellowLine: new THREE.MeshStandardMaterial({ color: 0xEAB308, roughness: 0.6 })
+        };
+
+        // 1. Sloped 3D Terrain Mesh
+        var terrainGeom = new THREE.PlaneGeometry(360, 380, 90, 120);
+        terrainGeom.rotateX(-Math.PI / 2);
+        var tPos = terrainGeom.attributes.position;
+        for (var vi = 0; vi < tPos.count; vi++) {
+          tPos.setY(vi, getTerrainY(tPos.getX(vi), tPos.getZ(vi)));
+        }
+        terrainGeom.computeVertexNormals();
+        var ground = new THREE.Mesh(terrainGeom, mats.grass);
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // 2. Terrain-Conforming Roads & Walkways
+        function addRoad(x, z, w, d, rotY) {
+          scene.add(createConformingSurface(x, z, w, d, rotY || 0, mats.asphalt, 0.08, 4, 24));
+        }
+        addRoad(-5, 89, 130, 7.5, 0.14);
+        addRoad(38, 18, 6.2, 132, 0);
+        addRoad(14, 54, 48, 4.8, 0.05);
+        addRoad(12, 4, 52, 5.2, 0);
+        addRoad(-5, -24, 5.0, 66, 0);
+        addRoad(6, -53, 72, 3.6, 0);
+        addRoad(33, 40, 8.5, 22, 0);
+        for (var pk = 0; pk < 7; pk++) {
+          scene.add(createConformingSurface(34.2, 31 + pk * 2.8, 2.6, 0.22, 0.25, mats.yellowLine, 0.11, 2, 2));
+        }
+        addRoad(-24, 46, 3.4, 24, 0.22);
+        addRoad(-15, 36, 16, 3.4, -0.35);
+
+        function addBrickPath(x, z, w, d, rotY) {
+          scene.add(createConformingSurface(x, z, w, d, rotY || 0, mats.brick, 0.09, 2, 12));
+        }
+        addBrickPath(17, 42, 2.0, 26, 0);
+        addBrickPath(15, 65, 11, 2.0, 0.1);
+        addBrickPath(21, 56, 2.0, 12, 0);
+
+        // Concrete steps down the Padang embankment
+        var stairsGroup = new THREE.Group();
+        for (var st = 0; st < 10; st++) {
+          var sz = -52.3 - st * 0.6;
+          var sy = getTerrainY(-4, sz);
+          var stepMesh = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.5, 0.72), mats.concrete);
+          stepMesh.position.set(-4, sy + 0.05, sz);
+          stepMesh.castShadow = true;
+          stepMesh.receiveShadow = true;
+          stairsGroup.add(stepMesh);
+        }
+        scene.add(stairsGroup);
+
+        // 3. PADANG (Lower North Terrace)
+        var padangY = getTerrainY(0, -72);
+        var padangGroup = new THREE.Group();
+        var padangMesh = new THREE.Mesh(new THREE.BoxGeometry(62, 0.14, 30), mats.padang);
+        padangMesh.position.set(0, padangY + 0.06, -72);
+        padangMesh.receiveShadow = true;
+        padangGroup.add(padangMesh);
+        [-25, 25].forEach(function (gx) {
+          var post1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6), mats.wall);
+          post1.position.set(gx, padangY + 1.25, -74.5);
+          var post2 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6), mats.wall);
+          post2.position.set(gx, padangY + 1.25, -69.5);
+          var bar = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 5.1, 6), mats.wall);
+          bar.rotation.x = Math.PI / 2;
+          bar.position.set(gx, padangY + 2.45, -72);
+          padangGroup.add(post1, post2, bar);
+        });
+        registerLocationGroup('padang', padangGroup);
+
+        // 4. GELANGGANG
+        var courtY = getTerrainY(4, -9);
+        var courtGroup = new THREE.Group();
+        var courtFound = new THREE.Mesh(new THREE.BoxGeometry(11.8, 1.8, 17.8), mats.foundation);
+        courtFound.position.set(4, courtY - 0.85, -14);
+        courtFound.receiveShadow = true;
+        var courtMesh = new THREE.Mesh(new THREE.BoxGeometry(17.5, 0.16, 11.5), mats.court);
+        courtMesh.position.set(4, courtY + 0.08, -14);
+        courtMesh.rotation.y = Math.PI / 2;
+        courtMesh.receiveShadow = true;
+        courtGroup.add(courtFound, courtMesh);
+        registerLocationGroup('gelanggang', courtGroup);
+
+        // 5. PONDOK KESELAMATAN
+        var gateGroup = createSchoolBlock({
+          x: 24, z: 81, w: 7.5, d: 4.5, h: 3.0, roofH: 1.5, alongZ: false,
+          roofMat: mats.metalRoof, mats: mats
+        });
+        var barrierBase = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.1, 0.5), mats.yellowLine);
+        barrierBase.position.set(5.5, 0.55, 0.5);
+        var barrierArm = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.14, 0.14), mats.metalRoof);
+        barrierArm.position.set(8.2, 1.0, 0.5);
+        gateGroup.add(barrierBase, barrierArm);
+        registerLocationGroup('pondok-keselamatan', gateGroup);
+
+        // 6. SURAU AL-QUDWAH
+        registerLocationGroup('surau-al-qudwah', createSurauAlQudwah(25, 68, mats));
+
+        // 7. PEJABAT + Covered Walkway + Wakaf
+        var pejabatGroup = createSchoolBlock({
+          x: 27, z: 40, w: 6.8, d: 18, h: 3.4, roofH: 1.8, alongZ: true,
+          roofMat: mats.metalRoof, mats: mats
+        });
+        var walkRoof = createGableRoof(8.5, 2.2, 0.65, mats.metalRoof, true);
+        walkRoof.position.set(2.2, 3.6, 13.0);
+        pejabatGroup.add(walkRoof);
+        for (var wp = 0; wp < 3; wp++) {
+          var pCol = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.6, 6), mats.darkMetal);
+          pCol.position.set(2.2, 1.8, 9.8 + wp * 3.0);
+          pejabatGroup.add(pCol);
+        }
+        var wakafOffsetY = getTerrainY(34.5, 52.2) - pejabatGroup.position.y;
+        var wakafFloor = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.2, 3.2), mats.foundation);
+        wakafFloor.position.set(7.5, wakafOffsetY - 0.35, 12.2);
+        var wakafRoof = createHippedRoof(3.8, 3.8, 1.5, mats.tileRoof);
+        wakafRoof.position.set(7.5, wakafOffsetY + 2.7, 12.2);
+        pejabatGroup.add(wakafFloor, wakafRoof);
+        [[-1.3, -1.3], [1.3, -1.3], [-1.3, 1.3], [1.3, 1.3]].forEach(function (wc) {
+          var post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.5, 6), mats.trunk);
+          post.position.set(7.5 + wc[0], wakafOffsetY + 1.45, 12.2 + wc[1]);
+          pejabatGroup.add(post);
+        });
+        registerLocationGroup('pejabat', pejabatGroup);
+
+        // 8. BLOK PENTADBIRAN UTARA — 4 PARTITIONS (Koperasi, Bilik Kaunseling, Pusat Sumber, Bilik Mesyuarat)
+        createPartitionedBlock({
+          x: 27, zStart: 6, zEnd: 26, w: 6.8, h: 3.4, roofH: 1.8, doorSide: 1,
+          roofMat: mats.metalRoof, mats: mats,
+          partitions: [
+            { id: 'koperasi' },
+            { id: 'bilik-kaunseling' },
+            { id: 'pusat-sumber' },
+            { id: 'bilik-mesyuarat' }
+          ]
+        });
+
+        // 9. ASPURA & ASPURI
+        registerLocationGroup('aspura', createCourtyardDorm(5, 34, 24, 17, 5.2, mats));
+        var aspuriGroup = createCourtyardDorm(-2, 65, 25, 16, 5.0, mats);
+        aspuriGroup.rotation.y = -0.1;
+        registerLocationGroup('aspuri', aspuriGroup);
+
+        // 10. DEWAN MAKAN
+        var dmGroup = createSchoolBlock({
+          x: 9, z: 15, w: 17, d: 9.5, h: 3.7, roofH: 2.3, alongZ: false, hipped: true,
+          roofMat: mats.tileRoof, mats: mats
+        });
+        var dmWingFound = new THREE.Mesh(new THREE.BoxGeometry(7.8, 2.5, 3.8), mats.foundation);
+        dmWingFound.position.set(1.5, -1.0, 5.8);
+        var dmWing = new THREE.Mesh(new THREE.BoxGeometry(7.5, 3.5, 3.5), mats.wall);
+        dmWing.position.set(1.5, 1.95, 5.8);
+        dmWing.castShadow = true;
+        var dmWingRoof = createHippedRoof(8.5, 4.5, 1.8, mats.tileRoof);
+        dmWingRoof.position.set(1.5, 3.7, 5.8);
+        dmGroup.add(dmWingFound, dmWing, dmWingRoof);
+        registerLocationGroup('dewan-makan', dmGroup);
+
+        // 11. KANTIN
+        var kantinGroup = createSchoolBlock({
+          x: -9, z: 13, w: 6.5, d: 11.5, h: 3.4, roofH: 1.7, alongZ: true,
+          roofMat: mats.metalRoof, mats: mats
+        });
+        var kantinShed = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.8, 8.5), mats.wall);
+        kantinShed.position.set(-8.5, 1.5, -3.5);
+        kantinShed.castShadow = true;
+        var shedRoof = createGableRoof(9.3, 5.0, 1.2, mats.metalRoof, true);
+        shedRoof.position.set(-8.5, 2.9, -3.5);
+        kantinGroup.add(kantinShed, shedRoof);
+        registerLocationGroup('kantin', kantinGroup);
+
+        // 12. 2-STOREY BLOCK — 3 PARTITIONS (Aras Bawah: Dewan Terbuka; Aras 1: Makmal Sains & Makmal RBT)
+        createPartitionedTwoStoreyBlock(29, -7, mats);
+
+        // 13. BILIK GURU
+        var bgGroup = createSchoolBlock({
+          x: 15, z: -11, w: 6.2, d: 14.5, h: 3.4, roofH: 1.7, alongZ: true,
+          roofMat: mats.metalRoof, mats: mats
+        });
+        var bgExt = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.3, 4.2), mats.wall);
+        bgExt.position.set(4.5, 1.85, -5.2);
+        bgExt.castShadow = true;
+        var bgExtRoof = createGableRoof(6.2, 5.0, 1.4, mats.metalRoof, false);
+        bgExtRoof.position.set(4.5, 3.5, -5.2);
+        bgGroup.add(bgExt, bgExtRoof);
+        registerLocationGroup('bilik-guru', bgGroup);
+
+        // 14. BLOK AKADEMIK TIMUR DALAM — 5 PARTITIONS (Tandas 2, 1 Bukhari, 4 Bukhari, 4 Muslim, Makmal Komputer)
+        createPartitionedBlock({
+          x: 22, zStart: -46.5, zEnd: -21.5, w: 6.4, h: 3.4, roofH: 1.8, doorSide: -1,
+          roofMat: mats.metalRoof, mats: mats,
+          partitions: [
+            { id: 'tandas-2' },
+            { id: '1-bukhari' },
+            { id: '4-bukhari' },
+            { id: '4-muslim' },
+            { id: 'makmal-komputer' }
+          ]
+        });
+
+        // 15. BLOK AKADEMIK TIMUR LUAR — 4 PARTITIONS (3 Bukhari, 3 Muslim, 5 Muslim, 5 Bukhari)
+        createPartitionedBlock({
+          x: 33, zStart: -45.0, zEnd: -23.0, w: 6.4, h: 3.4, roofH: 1.8, doorSide: -1,
+          roofMat: mats.metalRoof, mats: mats,
+          partitions: [
+            { id: '3-bukhari' },
+            { id: '3-muslim' },
+            { id: '5-muslim' },
+            { id: '5-bukhari' }
+          ]
+        });
+
+        // 16. TANDAS TENGAH
+        registerLocationGroup('tandas-tengah', createSchoolBlock({
+          x: 13, z: -34, w: 4.0, d: 6.5, h: 2.9, roofH: 1.2, alongZ: true,
+          roofMat: mats.oldRoof, mats: mats
+        }));
+
+        // 17. BLOK AKADEMIK BARAT — 4 PARTITIONS (Bilik SPBT, 1 Muslim, 2 Muslim, 2 Bukhari)
+        createPartitionedBlock({
+          x: -14, zStart: -47.0, zEnd: -25.0, w: 6.4, h: 3.4, roofH: 1.8, doorSide: 1,
+          roofMat: mats.metalRoof, mats: mats,
+          partitions: [
+            { id: 'bilik-spbt' },
+            { id: '1-muslim' },
+            { id: '2-muslim' },
+            { id: '2-bukhari' }
+          ]
+        });
+
+        // SAYAP BARAT — 2 PARTITIONS (Stor Sukan di Utara, Bilik Disiplin di Selatan)
+        createPartitionedBlock({
+          x: -22.5, zStart: -32.4, zEnd: -24.4, w: 8.6, h: 3.3, roofH: 1.5, doorSide: 1,
+          roofMat: mats.metalRoof, mats: mats,
+          partitions: [
+            { id: 'stor-sukan' },
+            { id: 'bilik-disiplin' }
+          ]
+        });
+
+        // Small outdoor concrete court beside 1-2 Muslim
+        scene.add(createConformingSurface(-21.5, -38.5, 6.8, 10.5, 0, mats.asphalt, 0.08, 2, 4));
+
+        // 18. BLOK MAKMAL KKQ & BILIK PINGPONG — 2 PARTITIONS (Makmal KKQ di Utara, Bilik Pingpong di Selatan)
+        createPartitionedBlock({
+          x: -14, zStart: -20.4, zEnd: -3.6, w: 6.4, h: 3.4, roofH: 1.8, doorSide: 1,
+          roofMat: mats.metalRoof, mats: mats,
+          partitions: [
+            { id: 'makmal-kkq' },
+            { id: 'bilik-pingpong' }
+          ]
+        });
+
+        // 19. KUARTERS LAMA (Tidak Digunakan)
+        var oldQGroup = new THREE.Group();
+        [[-36, 44, 0.08], [-30, 56, 0.35]].forEach(function (q) {
+          var qy = getTerrainY(q[0], q[1] + 2);
+          var qFound = new THREE.Mesh(new THREE.BoxGeometry(7.6, 3.0, 5.6), mats.foundation);
+          qFound.position.set(q[0], qy - 1.3, q[1]);
+          qFound.rotation.y = q[2];
+          var qBody = new THREE.Mesh(new THREE.BoxGeometry(7.2, 2.9, 5.2), mats.wallOld);
+          qBody.position.set(q[0], qy + 1.5, q[1]);
+          qBody.rotation.y = q[2];
+          qBody.castShadow = true;
+          qBody.receiveShadow = true;
+          var qRoof = createHippedRoof(8.0, 6.0, 1.6, mats.oldRoof);
+          qRoof.position.set(q[0], qy + 2.95, q[1]);
+          qRoof.rotation.y = q[2];
+          oldQGroup.add(qFound, qBody, qRoof);
+        });
+        registerLocationGroup('kuarters-lama', oldQGroup);
+
+        // 20. Landscaping
+        var palmCoords = [
+          [-34, -46], [-40, -38], [-32, -34], [-42, -26], [-34, -22], [-40, -14],
+          [-28, 12], [-34, 18], [-26, 22], [-36, 26],
+          [44, 52], [44, 42], [44, 32], [44, 22], [44, 12],
+          [14, 52], [20, 52], [26, 52]
+        ];
+        palmCoords.forEach(function (p, idx) {
+          scene.add(createPalmTree(p[0], p[1], 0.9 + (idx % 3) * 0.14, mats));
+        });
+
+        var treeCoords = [
+          [2, -40, 1.4], [7, -45, 1.3], [3, -32, 1.15],
+          [20, 36, 1.2], [23, 50, 1.1],
+          [-16, 44, 1.2], [-22, 66, 1.1], [12, 74, 1.0],
+          [-32, -56, 1.3], [38, -56, 1.35], [44, -36, 1.2], [44, -12, 1.15]
+        ];
+        treeCoords.forEach(function (t) {
+          scene.add(createShadeTree(t[0], t[1], t[2], mats));
+        });
+
+        // 21. Parked Cars
+        scene.add(createParkedCar(34, 34, 0.25, 0x3E2F2C));
+        scene.add(createParkedCar(34, 44, 1.55, 0xF1F5F9));
+        scene.add(createParkedCar(34, 46.5, 1.55, 0x94A3B8));
+        scene.add(createParkedCar(18, 54, 1.57, 0x1D63B8));
+        scene.add(createParkedCar(12, 6, 1.57, 0xE2E8F0));
+
+        // 22. Street Lamps
+        [
+          [34, 78], [34, 56], [35, 36], [35, 16], [35, -4],
+          [10, 54], [6, 4], [-5, -18], [-5, -44]
+        ].forEach(function (lp) {
+          createStreetLamp(lp[0], lp[1], mats);
+        });
+
+        routeGroup = new THREE.Group();
+        scene.add(routeGroup);
+
+        buildFloatingLabels();
+        applyCameraPreset('overview', true);
+      }
+
+      function buildFloatingLabels() {
+        els.labelsLayer.innerHTML = '';
+        LOCATIONS.forEach(function (loc) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'map-label' + (loc.isPartition ? ' partition-label' : '');
+          btn.textContent = loc.name;
+          btn.setAttribute('aria-label', 'Fokus ke ' + loc.name);
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectLocation(loc.id, true);
+          });
+          els.labelsLayer.appendChild(btn);
+          labelElements[loc.id] = { el: btn, loc: loc };
+        });
+      }
+
+      function updateFloatingLabels() {
+        if (!state.showLabels) {
+          els.labelsLayer.style.display = 'none';
+          return;
+        }
+        els.labelsLayer.style.display = 'block';
+        var w = els.container.clientWidth;
+        var h = els.container.clientHeight;
+        var projVec = new THREE.Vector3();
+
+        LOCATIONS.forEach(function (loc) {
+          var item = labelElements[loc.id];
+          if (!item) return;
+
+          var isSelected = state.selectedId === loc.id;
+          if (loc.hideUnlessZoomed && !isSelected && camCtrl.spherical.radius > 70) {
+            item.el.style.display = 'none';
+            return;
+          }
+
+          var baseY = getTerrainY(loc.x, loc.z);
+          var yOffset = loc.labelY || 6.8;
+          projVec.set(loc.x, baseY + yOffset, loc.z);
+          projVec.project(camera);
+
+          if (projVec.z > 1 || projVec.x < -1.06 || projVec.x > 1.06 || projVec.y < -1.06 || projVec.y > 1.06) {
+            item.el.style.display = 'none';
+            return;
+          }
+
+          var sx = (projVec.x * 0.5 + 0.5) * w;
+          var sy = (-projVec.y * 0.5 + 0.5) * h;
+          item.el.style.display = 'block';
+          item.el.style.left = sx + 'px';
+          item.el.style.top = sy + 'px';
+
+          item.el.classList.toggle('active', isSelected);
+          var matchesZone = state.activeZone === 'semua' || loc.zone === state.activeZone;
+          item.el.classList.toggle('dimmed', !matchesZone && !isSelected);
+        });
+      }
+
+      function setCameraFromPosTarget(posArr, targetArr, instant) {
+        var t = new THREE.Vector3(targetArr[0], targetArr[1], targetArr[2]);
+        var p = new THREE.Vector3(posArr[0], posArr[1], posArr[2]);
+        var offset = p.clone().sub(t);
+        var radius = Math.max(camCtrl.minRadius, Math.min(camCtrl.maxRadius, offset.length()));
+        var phi = Math.max(camCtrl.minPhi, Math.min(camCtrl.maxPhi, Math.acos(Math.max(-1, Math.min(1, offset.y / radius)))));
+        var theta = Math.atan2(offset.x, offset.z);
+
+        camCtrl.desiredTarget.copy(t);
+        camCtrl.desiredSpherical.radius = radius;
+        camCtrl.desiredSpherical.phi = phi;
+        camCtrl.desiredSpherical.theta = theta;
+
+        if (instant || prefersReducedMotion) {
+          camCtrl.target.copy(t);
+          camCtrl.spherical.radius = radius;
+          camCtrl.spherical.phi = phi;
+          camCtrl.spherical.theta = theta;
+          syncCameraTransform();
+        }
+      }
+
+      function syncCameraTransform() {
+        var s = camCtrl.spherical;
+        var sinPhi = Math.sin(s.phi);
+        camera.position.set(
+          camCtrl.target.x + s.radius * sinPhi * Math.sin(s.theta),
+          camCtrl.target.y + s.radius * Math.cos(s.phi),
+          camCtrl.target.z + s.radius * sinPhi * Math.cos(s.theta)
+        );
+        camera.lookAt(camCtrl.target);
+        var deg = (s.theta * 180) / Math.PI;
+        els.compassDial.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
+      }
+
+      function applyCameraPreset(presetKey, instant) {
+        var p = CAMERA_PRESETS[presetKey];
+        if (!p) return;
+        setCameraFromPosTarget(p.pos, p.target, instant);
+        document.querySelectorAll('.cam-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-preset') === presetKey);
+        });
+      }
+
+      function updateBuildingHighlights() {
+        Object.keys(buildingGroups).forEach(function (locId) {
+          var group = buildingGroups[locId];
+          var isSelected = state.selectedId === locId;
+          var isHovered = state.hoveredId === locId;
+          group.traverse(function (obj) {
+            if (obj.isMesh && obj.material && obj.material.emissive && windowMaterials.indexOf(obj.material) === -1) {
+              if (!obj.userData.clonedMat) {
+                obj.material = obj.material.clone();
+                obj.userData.clonedMat = true;
+              }
+              if (isSelected) {
+                obj.material.emissive.setHex(0xA83834);
+                obj.material.emissiveIntensity = 0.34;
+              } else if (isHovered) {
+                obj.material.emissive.setHex(0xD97706);
+                obj.material.emissiveIntensity = 0.2;
+              } else {
+                obj.material.emissive.setHex(0x000000);
+                obj.material.emissiveIntensity = 0.0;
+              }
+            }
+          });
+        });
+      }
+
+      function getLocationById(id) {
+        for (var i = 0; i < LOCATIONS.length; i++) {
+          if (LOCATIONS[i].id === id) return LOCATIONS[i];
+        }
+        return null;
+      }
+
+      function selectLocation(locId, moveCamera) {
+        var loc = getLocationById(locId);
+        if (!loc) return;
+        state.selectedId = locId;
+        updateBuildingHighlights();
+
+        if (moveCamera) {
+          var off = loc.camOffset || [20, 16, 18];
+          var ly = getTerrainY(loc.x, loc.z);
+          setCameraFromPosTarget(
+            [loc.x + off[0], ly + off[1], loc.z + off[2]],
+            [loc.x, ly + 2.5, loc.z],
+            false
+          );
+          document.querySelectorAll('.cam-btn').forEach(function (b) {
+            b.classList.remove('active');
+          });
+        }
+
+        var zMeta = ZONE_META[loc.zone] || ZONE_META.kemudahan;
+        els.infoZoneBadge.textContent = zMeta.label;
+        els.infoZoneBadge.style.borderLeft = '3px solid ' + zMeta.color;
+        els.infoTitle.textContent = loc.name;
+        els.infoFloors.textContent = loc.floors;
+
+        var pathInfo = computeShortestPath('gate', loc.nodeId);
+        if (loc.id === 'pondok-keselamatan') {
+          els.infoDistGate.textContent = 'Titik Mula (0 m)';
+          els.btnRouteHere.hidden = true;
+        } else {
+          els.infoDistGate.textContent = 'Anggaran ' + Math.round(pathInfo.distance) + ' m dari Pintu Masuk';
+          els.btnRouteHere.hidden = false;
+        }
+
+        els.infoDesc.textContent = loc.desc;
+        els.infoRooms.innerHTML = '';
+        loc.rooms.forEach(function (rm) {
+          var tag = document.createElement('span');
+          tag.className = 'room-tag';
+          tag.textContent = rm;
+          els.infoRooms.appendChild(tag);
+        });
+
+        if (window.innerWidth <= 860 && state.tourActive) {
+          stopTour();
+        }
+        els.infoCard.hidden = false;
+        renderDirectoryList();
+        closeMobileDrawer();
+      }
+
+      function closeInfoCard() {
+        state.selectedId = null;
+        els.infoCard.hidden = true;
+        updateBuildingHighlights();
+        renderDirectoryList();
+      }
+
+      function computeShortestPath(startNodeId, endNodeId) {
+        if (!GRAPH_NODES[startNodeId] || !GRAPH_NODES[endNodeId]) {
+          return { nodes: [], distance: 0 };
+        }
+        if (startNodeId === endNodeId) {
+          return { nodes: [startNodeId], distance: 0 };
+        }
+
+        var adj = {};
+        Object.keys(GRAPH_NODES).forEach(function (k) { adj[k] = []; });
+        GRAPH_EDGES.forEach(function (edge) {
+          var a = GRAPH_NODES[edge[0]];
+          var b = GRAPH_NODES[edge[1]];
+          var dy = getTerrainY(a.x, a.z) - getTerrainY(b.x, b.z);
+          var dist = Math.hypot(a.x - b.x, a.z - b.z, dy);
+          adj[edge[0]].push({ to: edge[1], w: dist });
+          adj[edge[1]].push({ to: edge[0], w: dist });
+        });
+
+        var distMap = {};
+        var prev = {};
+        var visited = {};
+        Object.keys(GRAPH_NODES).forEach(function (k) { distMap[k] = Infinity; });
+        distMap[startNodeId] = 0;
+
+        while (true) {
+          var u = null;
+          var best = Infinity;
+          Object.keys(distMap).forEach(function (k) {
+            if (!visited[k] && distMap[k] < best) {
+              best = distMap[k];
+              u = k;
+            }
+          });
+          if (!u || u === endNodeId) break;
+          visited[u] = true;
+
+          adj[u].forEach(function (nb) {
+            var alt = distMap[u] + nb.w;
+            if (alt < distMap[nb.to]) {
+              distMap[nb.to] = alt;
+              prev[nb.to] = u;
+            }
+          });
+        }
+
+        var path = [];
+        var curr = endNodeId;
+        while (curr) {
+          path.unshift(curr);
+          curr = prev[curr];
+        }
+        if (path[0] !== startNodeId) {
+          return { nodes: [], distance: 0 };
+        }
+        return { nodes: path, distance: distMap[endNodeId] };
+      }
+
+      function clear3DRoute() {
+        while (routeGroup.children.length > 0) {
+          routeGroup.remove(routeGroup.children[0]);
+        }
+        routePulses = [];
+        state.routeNodes = [];
+        els.routeSummary.hidden = true;
+        els.routeEmptyHint.hidden = false;
+      }
+
+      function showRouteBetweenLocations(startLocId, endLocId) {
+        var startLoc = getLocationById(startLocId);
+        var endLoc = getLocationById(endLocId);
+        if (!startLoc || !endLoc) return;
+
+        clear3DRoute();
+
+        var res = computeShortestPath(startLoc.nodeId, endLoc.nodeId);
+        var rawWaypoints = [{ x: startLoc.x, z: startLoc.z }];
+        res.nodes.forEach(function (nid) {
+          var nd = GRAPH_NODES[nid];
+          rawWaypoints.push({ x: nd.x, z: nd.z });
+        });
+        rawWaypoints.push({ x: endLoc.x, z: endLoc.z });
+
+        var points = [];
+        for (var seg = 0; seg < rawWaypoints.length - 1; seg++) {
+          var a = rawWaypoints[seg];
+          var b = rawWaypoints[seg + 1];
+          var segLen = Math.hypot(b.x - a.x, b.z - a.z);
+          var steps = Math.max(2, Math.ceil(segLen / 5));
+          for (var s = 0; s < steps; s++) {
+            var t = s / steps;
+            var px = a.x + (b.x - a.x) * t;
+            var pz = a.z + (b.z - a.z) * t;
+            points.push(new THREE.Vector3(px, getTerrainY(px, pz) + 0.65, pz));
+          }
+        }
+        var lastPt = rawWaypoints[rawWaypoints.length - 1];
+        points.push(new THREE.Vector3(lastPt.x, getTerrainY(lastPt.x, lastPt.z) + 0.65, lastPt.z));
+
+        var totalDist = 0;
+        for (var i = 1; i < points.length; i++) {
+          totalDist += points[i].distanceTo(points[i - 1]);
+        }
+
+        var curve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.12);
+        var tubeGeom = new THREE.TubeGeometry(curve, Math.max(36, points.length * 4), 0.45, 8, false);
+        var tubeMat = new THREE.MeshStandardMaterial({
+          color: 0xD97706,
+          emissive: 0xF59E0B,
+          emissiveIntensity: 0.55,
+          roughness: 0.35
+        });
+        routeGroup.add(new THREE.Mesh(tubeGeom, tubeMat));
+
+        var startPin = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.9, 0.9, 0.3, 16),
+          new THREE.MeshStandardMaterial({ color: 0x1E6B52, emissive: 0x1E6B52, emissiveIntensity: 0.35 })
+        );
+        startPin.position.set(startLoc.x, getTerrainY(startLoc.x, startLoc.z) + 0.45, startLoc.z);
+        routeGroup.add(startPin);
+
+        var endPin = new THREE.Mesh(
+          new THREE.ConeGeometry(1.1, 2.8, 12),
+          new THREE.MeshStandardMaterial({ color: 0xA83834, emissive: 0xA83834, emissiveIntensity: 0.45 })
+        );
+        endPin.rotation.x = Math.PI;
+        endPin.position.set(endLoc.x, getTerrainY(endLoc.x, endLoc.z) + (endLoc.labelY || 7.2) + 1.4, endLoc.z);
+        routeGroup.add(endPin);
+
+        var pulseCount = Math.min(8, Math.max(3, Math.floor(totalDist / 18)));
+        var pulseGeom = new THREE.SphereGeometry(0.65, 10, 10);
+        var pulseMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0xFBBF24, emissiveIntensity: 0.9 });
+        for (var p = 0; p < pulseCount; p++) {
+          var orb = new THREE.Mesh(pulseGeom, pulseMat);
+          routeGroup.add(orb);
+          routePulses.push({ mesh: orb, curve: curve, t: p / pulseCount });
+        }
+
+        var mins = Math.max(1, Math.ceil(totalDist / 70));
+        els.routeDistance.textContent = Math.round(totalDist) + ' m';
+        els.routeDuration.textContent = '~' + mins + ' minit berjalan';
+        els.routeSteps.innerHTML = '';
+
+        var stepTexts = ['Mula di ' + startLoc.name + '.'];
+        res.nodes.forEach(function (nid) {
+          var lbl = GRAPH_NODES[nid].label;
+          if (stepTexts[stepTexts.length - 1].indexOf(lbl) === -1) {
+            stepTexts.push('Ikut laluan melalui ' + lbl + '.');
+          }
+        });
+        stepTexts.push('Tiba di ' + endLoc.name + '.');
+
+        stepTexts.forEach(function (txt) {
+          var li = document.createElement('li');
+          li.textContent = txt;
+          els.routeSteps.appendChild(li);
+        });
+
+        els.routeSummary.hidden = false;
+        els.routeEmptyHint.hidden = true;
+
+        var midX = (startLoc.x + endLoc.x) / 2;
+        var midZ = (startLoc.z + endLoc.z) / 2;
+        var midY = getTerrainY(midX, midZ);
+        var span = Math.max(38, Math.hypot(startLoc.x - endLoc.x, startLoc.z - endLoc.z) * 1.15);
+        setCameraFromPosTarget([midX + span * 0.62, midY + span * 0.72, midZ + span * 0.65], [midX, midY, midZ], false);
+      }
+
+      function renderDirectoryList() {
+        var q = state.searchQuery.trim().toLowerCase();
+        var filtered = LOCATIONS.filter(function (loc) {
+          var matchesZone = state.activeZone === 'semua' || loc.zone === state.activeZone;
+          if (!matchesZone) return false;
+          if (!q) return true;
+          var haystack = (loc.name + ' ' + loc.desc + ' ' + loc.rooms.join(' ')).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+
+        els.locationList.innerHTML = '';
+
+        if (filtered.length === 0) {
+          var emptyDiv = document.createElement('div');
+          emptyDiv.className = 'empty-state';
+          var p = document.createElement('p');
+          p.textContent = 'Tiada blok atau bilik yang sepadan dengan carian anda.';
+          var resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'btn-secondary';
+          resetBtn.textContent = 'Tetap Semula Carian';
+          resetBtn.addEventListener('click', function () {
+            state.searchQuery = '';
+            state.activeZone = 'semua';
+            els.searchInput.value = '';
+            els.btnClearSearch.classList.remove('visible');
+            document.querySelectorAll('.zone-chip').forEach(function (c) {
+              c.setAttribute('aria-pressed', c.getAttribute('data-zone') === 'semua' ? 'true' : 'false');
+            });
+            renderDirectoryList();
+          });
+          emptyDiv.appendChild(p);
+          emptyDiv.appendChild(resetBtn);
+          els.locationList.appendChild(emptyDiv);
+          return;
+        }
+
+        filtered.forEach(function (loc) {
+          var zMeta = ZONE_META[loc.zone] || ZONE_META.kemudahan;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'location-item' + (state.selectedId === loc.id ? ' selected' : '');
+
+          var textWrap = document.createElement('div');
+          var nameEl = document.createElement('p');
+          nameEl.className = 'loc-name';
+          nameEl.textContent = loc.name;
+          var metaEl = document.createElement('p');
+          metaEl.className = 'loc-meta';
+          metaEl.textContent = loc.floors;
+          textWrap.appendChild(nameEl);
+          textWrap.appendChild(metaEl);
+
+          var dot = document.createElement('span');
+          dot.className = 'zone-dot';
+          dot.style.backgroundColor = zMeta.color;
+          dot.setAttribute('aria-hidden', 'true');
+
+          btn.appendChild(textWrap);
+          btn.appendChild(dot);
+
+          btn.addEventListener('click', function () {
+            selectLocation(loc.id, true);
+          });
+
+          els.locationList.appendChild(btn);
+        });
+      }
+
+      function populateRouteSelects() {
+        els.routeStart.innerHTML = '';
+        els.routeEnd.innerHTML = '';
+        LOCATIONS.forEach(function (loc) {
+          var opt1 = document.createElement('option');
+          opt1.value = loc.id;
+          opt1.textContent = loc.name;
+          els.routeStart.appendChild(opt1);
+
+          var opt2 = document.createElement('option');
+          opt2.value = loc.id;
+          opt2.textContent = loc.name;
+          els.routeEnd.appendChild(opt2);
+        });
+        els.routeStart.value = 'pondok-keselamatan';
+        els.routeEnd.value = 'surau-al-qudwah';
+      }
+
+      function applyTourStop(idx) {
+        state.tourIndex = (idx + TOUR_STOPS.length) % TOUR_STOPS.length;
+        var stop = TOUR_STOPS[state.tourIndex];
+        els.tourStepLabel.textContent = 'Perhentian ' + (state.tourIndex + 1) + ' / ' + TOUR_STOPS.length;
+        els.tourTitle.textContent = stop.title;
+        els.tourCaption.textContent = stop.caption;
+        state.selectedId = stop.locId;
+        updateBuildingHighlights();
+        setCameraFromPosTarget(stop.camPos, stop.target, false);
+      }
+
+      function scheduleNextTourStep() {
+        if (state.tourTimer) {
+          clearInterval(state.tourTimer);
+          state.tourTimer = null;
+        }
+        if (state.tourActive && state.tourPlaying) {
+          state.tourTimer = setInterval(function () {
+            applyTourStop(state.tourIndex + 1);
+          }, 5500);
+        }
+      }
+
+      function startTour() {
+        state.tourActive = true;
+        state.tourPlaying = !prefersReducedMotion;
+        els.btnTourToggle.setAttribute('aria-pressed', 'true');
+        els.btnTourPlay.textContent = state.tourPlaying ? 'Jeda' : 'Sambung';
+        els.infoCard.hidden = true;
+        els.tourBar.hidden = false;
+        applyTourStop(0);
+        scheduleNextTourStep();
+      }
+
+      function stopTour() {
+        state.tourActive = false;
+        state.tourPlaying = false;
+        if (state.tourTimer) {
+          clearInterval(state.tourTimer);
+          state.tourTimer = null;
+        }
+        els.btnTourToggle.setAttribute('aria-pressed', 'false');
+        els.tourBar.hidden = true;
+      }
+
+      function applyLightingMode(mode) {
+        state.lightingMode = mode;
+        var isDusk = mode === 'dusk';
+        els.btnLightingToggle.setAttribute('aria-pressed', isDusk ? 'true' : 'false');
+        els.lightingLabel.textContent = isDusk ? 'Senja' : 'Siang';
+
+        if (isDusk) {
+          scene.background = new THREE.Color(0x233044);
+          scene.fog = new THREE.FogExp2(0x233044, 0.0025);
+          hemiLight.color.setHex(0x6E82A8);
+          hemiLight.groundColor.setHex(0x1E262E);
+          hemiLight.intensity = 0.45;
+          sunLight.color.setHex(0xFF9C59);
+          sunLight.intensity = 0.72;
+          sunLight.position.set(-95, 48, 60);
+          fillLight.intensity = 0.16;
+          windowMaterials.forEach(function (m) { m.emissiveIntensity = 0.75; });
+          streetLampLights.forEach(function (sl) {
+            sl.light.intensity = 1.25;
+            sl.bulbMat.emissiveIntensity = 1.0;
+          });
+        } else {
+          scene.background = new THREE.Color(0xC9DFF0);
+          scene.fog = new THREE.FogExp2(0xC9DFF0, 0.0021);
+          hemiLight.color.setHex(0xE8F4FF);
+          hemiLight.groundColor.setHex(0x5C7848);
+          hemiLight.intensity = 0.72;
+          sunLight.color.setHex(0xFFF6E5);
+          sunLight.intensity = 1.15;
+          sunLight.position.set(90, 130, 75);
+          fillLight.intensity = 0.28;
+          windowMaterials.forEach(function (m) { m.emissiveIntensity = 0.0; });
+          streetLampLights.forEach(function (sl) {
+            sl.light.intensity = 0.0;
+            sl.bulbMat.emissiveIntensity = 0.0;
+          });
+        }
+      }
+
+      function applyUiTheme(theme) {
+        state.uiTheme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        var isDark = theme === 'dark';
+        els.btnThemeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        els.themeLabel.textContent = isDark ? 'Cerah' : 'Gelap';
+        try {
+          localStorage.setItem('sma_hasanah_map_theme', theme);
+        } catch (e) {}
+      }
+
+      function switchSidebarTab(tabName) {
+        var isDir = tabName === 'directory';
+        els.tabDirectory.setAttribute('aria-selected', isDir ? 'true' : 'false');
+        els.tabWayfinding.setAttribute('aria-selected', isDir ? 'false' : 'true');
+        els.panelDirectory.hidden = !isDir;
+        els.panelWayfinding.hidden = isDir;
+      }
+
+      function openMobileDrawer() {
+        els.sidebar.classList.add('open');
+        els.drawerBackdrop.classList.add('open');
+        els.btnMobileMenu.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMobileDrawer() {
+        els.sidebar.classList.remove('open');
+        els.drawerBackdrop.classList.remove('open');
+        els.btnMobileMenu.setAttribute('aria-expanded', 'false');
+      }
+
+      function bindCanvasInteractions() {
+        var dom = renderer.domElement;
+
+        dom.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+        dom.addEventListener('pointerdown', function (e) {
+          camCtrl.isDragging = true;
+          camCtrl.prevX = e.clientX;
+          camCtrl.prevY = e.clientY;
+          camCtrl.pointerDownX = e.clientX;
+          camCtrl.pointerDownY = e.clientY;
+          camCtrl.dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+          if (state.tourPlaying) {
+            state.tourPlaying = false;
+            els.btnTourPlay.textContent = 'Sambung';
+            scheduleNextTourStep();
+          }
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (camCtrl.isDragging) {
+            var dx = e.clientX - camCtrl.prevX;
+            var dy = e.clientY - camCtrl.prevY;
+            camCtrl.prevX = e.clientX;
+            camCtrl.prevY = e.clientY;
+
+            if (camCtrl.dragMode === 'orbit') {
+              camCtrl.desiredSpherical.theta -= dx * 0.0065;
+              camCtrl.desiredSpherical.phi = Math.max(
+                camCtrl.minPhi,
+                Math.min(camCtrl.maxPhi, camCtrl.desiredSpherical.phi - dy * 0.0055)
+              );
+            } else {
+              var panSpeed = camCtrl.spherical.radius * 0.0014;
+              var forward = new THREE.Vector3();
+              camera.getWorldDirection(forward);
+              forward.y = 0;
+              forward.normalize();
+              var right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
+              camCtrl.desiredTarget.addScaledVector(right, -dx * panSpeed);
+              camCtrl.desiredTarget.addScaledVector(forward, dy * panSpeed);
+              camCtrl.desiredTarget.x = Math.max(-75, Math.min(75, camCtrl.desiredTarget.x));
+              camCtrl.desiredTarget.z = Math.max(-95, Math.min(95, camCtrl.desiredTarget.z));
+              camCtrl.desiredTarget.y = getTerrainY(camCtrl.desiredTarget.x, camCtrl.desiredTarget.z) + 1.5;
+            }
+            els.hoverTooltip.hidden = true;
+            return;
+          }
+
+          var rect = dom.getBoundingClientRect();
+          if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+            els.hoverTooltip.hidden = true;
+            return;
+          }
+          var mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          var my = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(new THREE.Vector2(mx, my), camera);
+          var hits = raycaster.intersectObjects(interactiveMeshes, false);
+
+          if (hits.length > 0 && hits[0].object.userData.locId) {
+            var hitId = hits[0].object.userData.locId;
+            if (state.hoveredId !== hitId) {
+              state.hoveredId = hitId;
+              updateBuildingHighlights();
+            }
+            var loc = getLocationById(hitId);
+            if (loc) {
+              els.hoverTooltip.textContent = loc.name;
+              els.hoverTooltip.style.left = (e.clientX - rect.left) + 'px';
+              els.hoverTooltip.style.top = (e.clientY - rect.top) + 'px';
+              els.hoverTooltip.hidden = false;
+              dom.style.cursor = 'pointer';
+            }
+          } else {
+            if (state.hoveredId !== null) {
+              state.hoveredId = null;
+              updateBuildingHighlights();
+            }
+            els.hoverTooltip.hidden = true;
+            dom.style.cursor = 'grab';
+          }
+        });
+
+        window.addEventListener('pointerup', function (e) {
+          if (!camCtrl.isDragging) return;
+          camCtrl.isDragging = false;
+          var moved = Math.hypot(e.clientX - camCtrl.pointerDownX, e.clientY - camCtrl.pointerDownY);
+          if (moved < 6) {
+            var rect = dom.getBoundingClientRect();
+            if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+              var mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+              var my = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+              raycaster.setFromCamera(new THREE.Vector2(mx, my), camera);
+              var hits = raycaster.intersectObjects(interactiveMeshes, false);
+              if (hits.length > 0 && hits[0].object.userData.locId) {
+                selectLocation(hits[0].object.userData.locId, true);
+              }
+            }
+          }
+        });
+
+        dom.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          var factor = e.deltaY > 0 ? 1.1 : 0.9;
+          camCtrl.desiredSpherical.radius = Math.max(
+            camCtrl.minRadius,
+            Math.min(camCtrl.maxRadius, camCtrl.desiredSpherical.radius * factor)
+          );
+        }, { passive: false });
+
+        dom.addEventListener('touchstart', function (e) {
+          if (e.touches.length === 2) {
+            camCtrl.isDragging = false;
+            camCtrl.pinchStartDist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            camCtrl.pinchStartRadius = camCtrl.desiredSpherical.radius;
+          }
+        }, { passive: true });
+
+        dom.addEventListener('touchmove', function (e) {
+          if (e.touches.length === 2 && camCtrl.pinchStartDist > 0) {
+            var dist = Math.hypot(
+              e.touches[0].clientX - e.touches[1].clientX,
+              e.touches[0].clientY - e.touches[1].clientY
+            );
+            var scale = camCtrl.pinchStartDist / Math.max(10, dist);
+            camCtrl.desiredSpherical.radius = Math.max(
+              camCtrl.minRadius,
+              Math.min(camCtrl.maxRadius, camCtrl.pinchStartRadius * scale)
+            );
+          }
+        }, { passive: true });
+      }
+
+      function bindUIEvents() {
+        els.btnMobileMenu.addEventListener('click', function () {
+          if (els.sidebar.classList.contains('open')) closeMobileDrawer();
+          else openMobileDrawer();
+        });
+        els.drawerBackdrop.addEventListener('click', closeMobileDrawer);
+
+        els.tabDirectory.addEventListener('click', function () { switchSidebarTab('directory'); });
+        els.tabWayfinding.addEventListener('click', function () { switchSidebarTab('wayfinding'); });
+
+        els.searchInput.addEventListener('input', function () {
+          state.searchQuery = els.searchInput.value;
+          els.btnClearSearch.classList.toggle('visible', state.searchQuery.length > 0);
+          renderDirectoryList();
+        });
+
+        els.btnClearSearch.addEventListener('click', function () {
+          state.searchQuery = '';
+          els.searchInput.value = '';
+          els.btnClearSearch.classList.remove('visible');
+          els.searchInput.focus();
+          renderDirectoryList();
+        });
+
+        document.querySelectorAll('.zone-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            state.activeZone = chip.getAttribute('data-zone');
+            document.querySelectorAll('.zone-chip').forEach(function (c) {
+              c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+            });
+            renderDirectoryList();
+          });
+        });
+
+        document.querySelectorAll('.cam-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (state.tourActive) stopTour();
+            applyCameraPreset(btn.getAttribute('data-preset'), false);
+          });
+        });
+
+        els.btnCompassReset.addEventListener('click', function () {
+          if (state.tourActive) stopTour();
+          applyCameraPreset('overview', false);
+        });
+
+        els.btnCloseInfo.addEventListener('click', closeInfoCard);
+
+        els.btnRouteHere.addEventListener('click', function () {
+          if (!state.selectedId) return;
+          els.routeStart.value = 'pondok-keselamatan';
+          els.routeEnd.value = state.selectedId;
+          switchSidebarTab('wayfinding');
+          showRouteBetweenLocations('pondok-keselamatan', state.selectedId);
+        });
+
+        els.btnFindRoute.addEventListener('click', function () {
+          showRouteBetweenLocations(els.routeStart.value, els.routeEnd.value);
+          closeMobileDrawer();
+        });
+
+        els.btnClearRoute.addEventListener('click', clear3DRoute);
+
+        els.btnLabelsToggle.addEventListener('click', function () {
+          state.showLabels = !state.showLabels;
+          els.btnLabelsToggle.setAttribute('aria-pressed', state.showLabels ? 'true' : 'false');
+          updateFloatingLabels();
+        });
+
+        els.btnLightingToggle.addEventListener('click', function () {
+          applyLightingMode(state.lightingMode === 'day' ? 'dusk' : 'day');
+        });
+
+        els.btnThemeToggle.addEventListener('click', function () {
+          applyUiTheme(state.uiTheme === 'light' ? 'dark' : 'light');
+        });
+
+        els.btnTourToggle.addEventListener('click', function () {
+          if (state.tourActive) stopTour();
+          else startTour();
+        });
+        els.btnCloseTour.addEventListener('click', stopTour);
+        els.btnTourPrev.addEventListener('click', function () {
+          applyTourStop(state.tourIndex - 1);
+          scheduleNextTourStep();
+        });
+        els.btnTourNext.addEventListener('click', function () {
+          applyTourStop(state.tourIndex + 1);
+          scheduleNextTourStep();
+        });
+        els.btnTourPlay.addEventListener('click', function () {
+          state.tourPlaying = !state.tourPlaying;
+          els.btnTourPlay.textContent = state.tourPlaying ? 'Jeda' : 'Sambung';
+          scheduleNextTourStep();
+        });
+
+        function closeHelpModal() {
+          els.helpModal.hidden = true;
+          els.btnHelp.focus();
+        }
+        els.btnHelp.addEventListener('click', function () {
+          els.helpModal.hidden = false;
+          els.btnCloseHelp.focus();
+        });
+        els.btnCloseHelp.addEventListener('click', closeHelpModal);
+        els.btnOkHelp.addEventListener('click', closeHelpModal);
+        els.helpModal.addEventListener('click', function (e) {
+          if (e.target === els.helpModal) closeHelpModal();
+        });
+
+        els.btnRetryLoad.addEventListener('click', function () {
+          window.location.reload();
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            if (!els.helpModal.hidden) {
+              closeHelpModal();
+            } else if (!els.infoCard.hidden) {
+              closeInfoCard();
+            } else if (state.tourActive) {
+              stopTour();
+            } else if (els.sidebar.classList.contains('open')) {
+              closeMobileDrawer();
+            }
+            return;
+          }
+          if (document.activeElement === els.searchInput || document.activeElement.tagName === 'SELECT') {
+            return;
+          }
+          if (e.key === 'ArrowLeft') {
+            camCtrl.desiredSpherical.theta -= 0.14;
+          } else if (e.key === 'ArrowRight') {
+            camCtrl.desiredSpherical.theta += 0.14;
+          } else if (e.key === 'ArrowUp') {
+            camCtrl.desiredSpherical.phi = Math.max(camCtrl.minPhi, camCtrl.desiredSpherical.phi - 0.08);
+          } else if (e.key === 'ArrowDown') {
+            camCtrl.desiredSpherical.phi = Math.min(camCtrl.maxPhi, camCtrl.desiredSpherical.phi + 0.08);
+          } else if (e.key === '+' || e.key === '=') {
+            camCtrl.desiredSpherical.radius = Math.max(camCtrl.minRadius, camCtrl.desiredSpherical.radius * 0.9);
+          } else if (e.key === '-') {
+            camCtrl.desiredSpherical.radius = Math.min(camCtrl.maxRadius, camCtrl.desiredSpherical.radius * 1.1);
+          }
+        });
+
+        window.addEventListener('resize', function () {
+          if (!renderer || !camera) return;
+          var w = els.container.clientWidth || window.innerWidth;
+          var h = els.container.clientHeight || window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+      }
+
+      function animate() {
+        animFrameId = requestAnimationFrame(animate);
+
+        var damp = prefersReducedMotion ? 1.0 : 0.12;
+        camCtrl.target.lerp(camCtrl.desiredTarget, damp);
+        camCtrl.spherical.radius += (camCtrl.desiredSpherical.radius - camCtrl.spherical.radius) * damp;
+        camCtrl.spherical.phi += (camCtrl.desiredSpherical.phi - camCtrl.spherical.phi) * damp;
+        camCtrl.spherical.theta += (camCtrl.desiredSpherical.theta - camCtrl.spherical.theta) * damp;
+        syncCameraTransform();
+
+        if (routePulses.length > 0) {
+          routePulses.forEach(function (rp) {
+            if (!prefersReducedMotion) {
+              rp.t = (rp.t + 0.0022) % 1;
+            }
+            var pt = rp.curve.getPointAt(rp.t);
+            rp.mesh.position.copy(pt);
+          });
+        }
+
+        renderer.render(scene, camera);
+        updateFloatingLabels();
+      }
+
+      function init() {
+        try {
+          var savedTheme = localStorage.getItem('sma_hasanah_map_theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') {
+            applyUiTheme(savedTheme);
+          }
+        } catch (e) {}
+
+        if (typeof THREE === 'undefined') {
+          showError('Pustaka 3D (Three.js) gagal dimuatkan. Pastikan sambungan internet anda aktif dan cuba semula.');
+          return;
+        }
+
+        try {
+          camCtrl.target = new THREE.Vector3(8, 4, 8);
+          camCtrl.desiredTarget = new THREE.Vector3(8, 4, 8);
+          buildScene();
+          populateRouteSelects();
+          renderDirectoryList();
+          bindCanvasInteractions();
+          bindUIEvents();
+          els.loadingOverlay.hidden = true;
+          if (animFrameId) cancelAnimationFrame(animFrameId);
+          animate();
+        } catch (err) {
+          showError('Ralat semasa membina paparan WebGL 3D: ' + (err && err.message ? err.message : 'Tidak diketahui'));
+        }
+      }
+
+      init();
+    });
+  </script>
+</body>
+</html>

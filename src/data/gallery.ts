@@ -1,0 +1,68 @@
+import type { GalleryItem } from '../types/content';
+
+export const DEFAULT_GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'gal-1',
+    title: 'Formasi Kadet Remaja Sekolah (KRS)',
+    caption: 'Sesi bergambar udara ahli dan guru penasihat KRS SMA Al-Hasanah di gelanggang serbaguna sekolah.',
+    category: 'Unit Beruniform',
+    imageUrl: '/images/dron-1.jpg',
+    visible: true,
+  },
+  {
+    id: 'gal-2',
+    title: 'Formasi Kadet Pertahanan Awam (KASPA)',
+    caption: 'Barisan ahli KASPA SMA Al-Hasanah dalam latihan dan perhimpunan unit beruniform.',
+    category: 'Unit Beruniform',
+    imageUrl: '/images/dron-2.jpg',
+    visible: true,
+  },
+  {
+    id: 'gal-3',
+    title: 'Persekutuan Pengakap Malaysia',
+    caption: 'Ahli Pengakap sekolah bersama barisan guru penasihat memupuk disiplin dan kepimpinan.',
+    category: 'Unit Beruniform',
+    imageUrl: '/images/dron-3.jpg',
+    visible: true,
+  },
+  {
+    id: 'gal-4',
+    title: 'Pergerakan Puteri Islam Malaysia (PPIM)',
+    caption: 'Barisan ahli PPIM SMA Al-Hasanah membentuk sahsiah muslimah berilmu dan berakhlak.',
+    category: 'Unit Beruniform',
+    imageUrl: '/images/dron-4.jpg',
+    visible: true,
+  },
+  {
+    id: 'gal-5',
+    title: 'Keceriaan Kelas & Semarak Kemerdekaan',
+    caption: 'Penilaian keceriaan bilik darjah sempena Bulan Kemerdekaan bersama barisan pentadbiran sekolah.',
+    category: 'Aktiviti Sekolah',
+    imageUrl: '/images/gallery/aktiviti-merdeka.jpg',
+    visible: true,
+  },
+  {
+    id: 'gal-6',
+    title: 'Program Rewang & Ukhuwah Warga Sekolah',
+    caption: 'Semangat kerjasama guru dan staf dalam program gotong-royong memasak peringkat sekolah.',
+    category: 'Aktiviti Sekolah',
+    imageUrl: '/images/gallery/aktiviti-rewang.jpg',
+    visible: true,
+  },
+  {
+    id: 'gal-7',
+    title: 'Sajian Berjemaah di Dewan Makan Asrama',
+    caption: 'Suasana harmoni pelajar asrama menikmati juadah bersama di Dewan Makan SMA Al-Hasanah.',
+    category: 'Kehidupan Asrama',
+    imageUrl: '/images/gallery/aktiviti-dewan-makan.jpg',
+    visible: true,
+  },
+  {
+    id: 'gal-8',
+    title: 'Pendedahan Kerjaya & Aspirasi Murid',
+    caption: 'Penyertaan pelajar dalam program bimbingan dan perancangan masa depan selepas sekolah.',
+    category: 'Aktiviti Sekolah',
+    imageUrl: '/images/gallery/aktiviti-kerjaya.jpg',
+    visible: true,
+  },
+];

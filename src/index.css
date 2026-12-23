@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Amiri", serif;
+  --color-olive-950: #182012;
+  --color-olive-900: #2A350B;
+  --color-olive-800: #3D4A12;
+  --color-olive-700: #545E14;
+  --color-leaf-600: #5B8F12;
+  --color-leaf-500: #6DA617;
+  --color-gold-600: #9E7414;
+  --color-gold-500: #B88A1E;
+  --color-ivory-50: #F9FAF5;
+  --color-ivory-100: #F1F4E8;
+  --color-ivory-200: #E4E8DC;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-olive-950);
+    background-color: var(--color-ivory-50);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-leaf-600);
+    outline-offset: 2px;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
